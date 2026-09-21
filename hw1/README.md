@@ -6,6 +6,9 @@
 - PyTorch: TODO
 
 ## How to reproduce
+End to end on Colab (T4): open [hw1_colab.ipynb](hw1_colab.ipynb) → Runtime → Run all.
+
+Locally with an NVIDIA GPU:
 ```bash
 pip install -r requirements.txt
 python measure.py      # -> results/measurements.csv, results/kernels.csv
