@@ -11,19 +11,25 @@ Conventions (FP32, eval(), torch.inference_mode()):
       MaxPool k x k k^2 - 1 per output element (comparisons)
       GlobalAvgPool 1 per input element
       Linear        2 * in * out + out (bias) per sample
+    Closed form with BN: FLOPs = B * (17793 * S^2 + 313956).
   * Bytes moved: every kernel reads its input and weights once and writes its
     output once (ideal caching). In-place ReLU reads and writes one tensor.
-  * Memory: torch.cuda.max_memory_allocated() during one forward pass. Counted:
-    weights + BN buffers, the input tensor (held by the caller), and at every
-    op its input + output (+ temporaries such as MaxPool indices). Sequential
-    frees the previous activation as soon as the next op returns. Every
-    allocation is rounded up to 512 bytes like the PyTorch caching allocator.
+  * Memory: torch.cuda.max_memory_allocated() during one forward pass:
+      weights + BN buffers + cuBLAS workspace (constant)
+      + input tensor (held by the caller)
+      + max over ops of (op input + op output + op temporaries).
+    Sequential frees an activation as soon as the next op returns; MaxPool on
+    CUDA also allocates int64 indices for the duration of the op. Every
+    allocation is rounded up to 512 bytes (PyTorch caching allocator).
+    Not modelled: cuDNN convolution workspace, which depends on the algorithm
+    cuDNN picks.
   * Latency: every op is limited by the slowest of three ceilings
-    (roofline + launch overhead):
-      t_op = max(n_kernels * t_launch, FLOPs / P, Bytes / BW)
+      t_op = max(t_launch, FLOPs_op / P_op, Bytes_op / BW)
       Latency = t0 + sum over ops of t_op
-    theta = {t0, t_launch, peak_flops (P), bandwidth (BW)}, fitted on the GPU;
-    theta may also carry n_kernels per op kind, counted by the profiler.
+    P_op = peak_flops for convolutions and linears, except conv1 when
+    B >= fft_min_batch: there cuDNN switches to an FFT algorithm with a much
+    lower useful throughput fft_flops.
+    theta = {t0, t_launch, peak_flops, bandwidth, fft_flops, fft_min_batch}.
   * Energy: static power while the pass runs + dynamic cost of work:
       Energy = p_static * Latency + e_flop * FLOPs + e_byte * Bytes
     theta_energy = {p_static, e_flop, e_byte, latency: theta}.
@@ -48,29 +54,29 @@ USE_BN = True  # the task text mentions BatchNorm, the layer table does not
 DTYPE_BYTES = 4
 INDEX_BYTES = 8
 ALLOC_ROUND = 512
-# On CUDA, torch.max_pool2d goes through max_pool2d_with_indices and throws the
-# int64 indices away, so they exist during the op. Verify on the GPU.
-MAXPOOL_INDICES = True
+MAXPOOL_INDICES = True  # confirmed on T4: measured memory matches to the byte
+# cuBLAS keeps its workspace allocated after the first Linear call:
+# 2 x 4 MiB + 8 x 16 KiB (default CUBLAS_WORKSPACE_CONFIG) + 1 MiB cuBLASLt.
+CUBLAS_WORKSPACE_BYTES = 9.125 * 2**20
 
-# Kernel launches per op. Refine from results/kernels.csv.
-N_KERNELS = {"conv": 1, "bn": 1, "relu": 1, "maxpool": 1, "gap": 1, "linear": 1}
-
-T4_THETA = {  # datasheet-level starting point for the fit
+T4_THETA = {  # datasheet-level values, used as a starting point
     "t0": 20e-6,
-    "t_launch": 10e-6,
+    "t_launch": 20e-6,
     "peak_flops": 8.1e12,
     "bandwidth": 320e9,
+    "fft_flops": 1e12,
+    "fft_min_batch": 128,
 }
+OP_KINDS = ["conv", "bn", "relu", "maxpool", "gap", "linear"]
 
 
 def _round_alloc(nbytes):
     return np.ceil(np.asarray(nbytes, dtype=float) / ALLOC_ROUND) * ALLOC_ROUND
 
 
-def layers(image_size, batch, use_bn=USE_BN, n_kernels=None):
-    """Per-op table. Each op is a dict with array-valued fields:
-    flops, in_el, out_el, param_el, bytes, tmp_bytes, inplace, n_kernels."""
-    n_kernels = {**N_KERNELS, **(n_kernels or {})}
+def layers(image_size, batch, use_bn=USE_BN):
+    """Per-op table in execution order. Each op is a dict with fields
+    name, kind, flops, in_el, out_el, param_el, bytes, tmp_bytes, inplace."""
     S = np.asarray(image_size, dtype=float)
     B = np.asarray(batch, dtype=float)
     ops = []
@@ -82,8 +88,7 @@ def layers(image_size, batch, use_bn=USE_BN, n_kernels=None):
             moved = (in_el + out_el + param_el) * DTYPE_BYTES + tmp_bytes
         ops.append(dict(name=name, kind=kind, flops=flops, in_el=in_el,
                         out_el=out_el, param_el=param_el, bytes=moved,
-                        tmp_bytes=tmp_bytes, inplace=inplace,
-                        n_kernels=n_kernels[kind]))
+                        tmp_bytes=tmp_bytes, inplace=inplace))
 
     h = S
     for i, (cin, cout, k, s) in enumerate(CONV_SPECS):
@@ -139,12 +144,11 @@ def bytes_moved(image_size, batch, use_bn=USE_BN):
 
 def memory(image_size, batch, use_bn=USE_BN, workspace=0.0):
     """Peak torch.cuda.max_memory_allocated() of one forward pass, bytes.
-
-    `workspace` is an optional constant for cuDNN/cuBLAS workspaces, which the
-    architecture alone does not determine."""
+    `workspace` is an optional extra for the cuDNN convolution workspace."""
     S = np.asarray(image_size, dtype=float)
     B = np.asarray(batch, dtype=float)
-    persistent = param_bytes(use_bn) + _round_alloc(B * 3 * S * S * DTYPE_BYTES)
+    persistent = (param_bytes(use_bn) + CUBLAS_WORKSPACE_BYTES
+                  + _round_alloc(B * 3 * S * S * DTYPE_BYTES))
     cur = 0.0  # live activation that is not the caller-held input
     peak = persistent + 0 * S * B
     for op in layers(S, B, use_bn):
@@ -158,30 +162,36 @@ def memory(image_size, batch, use_bn=USE_BN, workspace=0.0):
     return peak + workspace
 
 
+def op_times(image_size, batch, theta=T4_THETA, use_bn=USE_BN):
+    """Per-op (launch, memory, compute) time ceilings, seconds."""
+    B = np.asarray(batch, dtype=float)
+    out = []
+    for op in layers(image_size, batch, use_bn):
+        P = theta["peak_flops"]
+        if op["name"] == "conv1":
+            P = np.where(B >= theta["fft_min_batch"], theta["fft_flops"], P)
+        compute = op["flops"] / P
+        out.append((op, np.broadcast_arrays(theta["t_launch"] + 0 * compute,
+                                            op["bytes"] / theta["bandwidth"], compute)))
+    return out
+
+
 def latency(image_size, batch, theta=T4_THETA, use_bn=USE_BN):
     """Time of one forward pass, seconds."""
     t = theta["t0"]
-    for op in layers(image_size, batch, use_bn, theta.get("n_kernels")):
-        t = t + np.maximum.reduce([
-            op["n_kernels"] * theta["t_launch"] + 0 * op["flops"],
-            op["flops"] / theta["peak_flops"],
-            op["bytes"] / theta["bandwidth"],
-        ])
+    for _, (launch, mem, comp) in op_times(image_size, batch, theta, use_bn):
+        t = t + np.maximum(np.maximum(launch, mem), comp)
     return t
 
 
 def regime(image_size, batch, theta=T4_THETA, use_bn=USE_BN):
-    """Share of predicted time spent launch-, memory- and compute-bound."""
+    """Share of predicted time that is launch-, memory- and compute-bound."""
     parts = {"launch": 0.0, "memory": 0.0, "compute": 0.0}
-    for op in layers(image_size, batch, use_bn, theta.get("n_kernels")):
-        cand = np.stack(np.broadcast_arrays(
-            op["n_kernels"] * theta["t_launch"] + 0 * op["flops"],
-            op["bytes"] / theta["bandwidth"],
-            op["flops"] / theta["peak_flops"],
-        ))
-        winner = cand.argmax(axis=0)
+    for _, ceilings in op_times(image_size, batch, theta, use_bn):
+        cand = np.stack(ceilings)
+        winner, t = cand.argmax(axis=0), cand.max(axis=0)
         for idx, key in enumerate(parts):
-            parts[key] = parts[key] + np.where(winner == idx, cand.max(axis=0), 0.0)
+            parts[key] = parts[key] + np.where(winner == idx, t, 0.0)
     total = sum(parts.values())
     return {k: v / total for k, v in parts.items()}
 

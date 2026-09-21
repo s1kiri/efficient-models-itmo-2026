@@ -3,4 +3,5 @@ numpy
 pandas
 scipy
 matplotlib
-pynvml
+nvidia-ml-py
+tabulate

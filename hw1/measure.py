@@ -122,37 +122,54 @@ class EnergyMeter:
 
 
 # ---------------------------------------------------------------- one config
+LABEL = "hw1/"
+
+
 def forward_by_layer(model, x, sync=False):
     """Same as model(x), with every child wrapped in a profiler range."""
     for i, mod in enumerate(model):
-        with record_function(f"L{i}_{type(mod).__name__}"):
+        with record_function(f"{LABEL}{i:02d}/{type(mod).__name__}"):
             x = mod(x)
             if sync:
                 torch.cuda.synchronize()
     return x
 
 
+def _layer_of(evt):
+    """Walk up the CPU call stack to the hw1/<idx>/<Module> range."""
+    while evt is not None:
+        if evt.name.startswith(LABEL):
+            _, idx, layer = evt.name.split("/")
+            return idx, layer
+        evt = evt.cpu_parent
+    return "?", "unknown"
+
+
 def kernels_per_layer(model, x):
-    """cuDNN/CUDA kernels launched by each layer in one forward pass.
-    The pass is synchronised after each layer, so every kernel falls inside
-    the time range of the layer that launched it."""
-    with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof:
-        forward_by_layer(model, x, sync=True)
-    events = prof.events()
-    ranges = sorted((e.time_range.start, e.time_range.end, e.name) for e in events
-                    if e.name.startswith("L") and "_" in e.name
-                    and e.device_type == torch.autograd.DeviceType.CPU)
-    labels = {n for _, _, n in ranges}
+    """CUDA kernels launched by each layer in one forward pass.
+
+    The profiler links every kernel to the CPU op that launched it (CUPTI
+    correlation id); that op sits inside the layer's record_function range.
+    One untimed warm-up step comes first, because the very first profiled
+    kernels are sometimes lost while CUPTI initialises."""
+    sched = torch.profiler.schedule(wait=0, warmup=1, active=1, repeat=1)
+    with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
+                 schedule=sched) as prof:
+        for _ in range(2):
+            forward_by_layer(model, x, sync=True)
+            prof.step()
     rows = []
-    for e in events:
-        if e.device_type != torch.autograd.DeviceType.CUDA or e.name in labels:
+    for e in prof.events():
+        # the layer ranges themselves own only their GPU-side annotation
+        if (e.device_type != torch.autograd.DeviceType.CPU or not e.kernels
+                or e.name.startswith(LABEL)):
             continue
-        label = next((n for s, t, n in ranges if s <= e.time_range.start <= t), "L?_unknown")
-        idx, layer = label[1:].split("_", 1)
-        rows.append({"layer_idx": idx, "layer": layer, "kernel": e.name,
-                     "duration_us": round(e.time_range.elapsed_us(), 2),
-                     "_start": e.time_range.start})
-    rows.sort(key=lambda r: r.pop("_start"))
+        idx, layer = _layer_of(e)
+        for j, kern in enumerate(e.kernels):
+            rows.append({"layer_idx": idx, "layer": layer, "kernel": kern.name,
+                         "duration_us": round(kern.duration, 2),
+                         "_order": (e.time_range.start, j)})
+    rows.sort(key=lambda r: r.pop("_order"))
     return rows
 
 
@@ -227,7 +244,32 @@ def append_rows(path, fields, rows):
         w.writerows(rows)
 
 
-def main(out="results", seed=0, use_bn=True, **run_kw):
+def profile_kernels_only(out, grid, use_bn=True):
+    """Re-profile every configuration and rewrite kernels.csv (no timing)."""
+    kern_path = os.path.join(out, "kernels.csv")
+    tmp_path = kern_path + ".tmp"
+    if os.path.exists(tmp_path):
+        os.remove(tmp_path)
+    model = build_model(use_bn=use_bn).cuda().eval()
+    configs = [(S, B) for S in grid["S"] for B in grid["B"]]
+    for k, (S, B) in enumerate(configs):
+        try:
+            x = torch.randn(B, 3, S, S, device="cuda")
+            with torch.inference_mode():
+                model(x)
+                rows = kernels_per_layer(model, x)
+            del x
+        except torch.cuda.OutOfMemoryError:
+            rows = []
+        free_cuda()
+        append_rows(tmp_path, KERNEL_FIELDS, [{"S": S, "B": B, **r} for r in rows])
+        unknown = sum(r["layer"] == "unknown" for r in rows)
+        print(f"[{k + 1}/{len(configs)}] S={S:3d} B={B:3d}  kernels={len(rows):4d}  unknown={unknown}",
+              flush=True)
+    os.replace(tmp_path, kern_path)
+
+
+def main(out="results", seed=0, use_bn=True, kernels_only=False, **run_kw):
     assert torch.cuda.is_available(), "needs a CUDA GPU"
     set_flags()
     os.makedirs(out, exist_ok=True)
@@ -240,6 +282,9 @@ def main(out="results", seed=0, use_bn=True, **run_kw):
     else:
         grid = make_grid(seed)
         json.dump(grid, open(grid_path, "w"), indent=2)
+
+    if kernels_only:
+        return profile_kernels_only(out, grid, use_bn)
 
     meter = EnergyMeter(torch.cuda.current_device())
     env_path = os.path.join(out, "env.json")
@@ -285,5 +330,7 @@ if __name__ == "__main__":
     p.add_argument("--out", default="results")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--no-bn", action="store_true")
+    p.add_argument("--kernels-only", action="store_true",
+                   help="only re-profile kernels and rewrite kernels.csv")
     a = p.parse_args()
-    main(a.out, a.seed, use_bn=not a.no_bn)
+    main(a.out, a.seed, use_bn=not a.no_bn, kernels_only=a.kernels_only)
