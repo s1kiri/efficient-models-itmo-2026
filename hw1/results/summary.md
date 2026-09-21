@@ -35,7 +35,9 @@ GPU: Tesla T4, 14.6 GiB, power limit 70 W, idle 30 W; torch 2.11.0+cu128, CUDA 1
 
 ## cuDNN switches conv1 to FFT
 
-FFT used for conv1 at 33 configurations, B ∈ [128, 209, 256].
+FFT used for conv1 at 33 grid configurations, B ∈ [128, 209, 256].
+
+(run probe_fft.py for the exact threshold and the autotuner comparison)
 
 ## Clocks and power
 

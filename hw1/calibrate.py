@@ -164,36 +164,42 @@ def _save(fig, figdir, name):
     plt.close(fig)
 
 
-def _curves(ax, ok, x, group, fn, col, scale, xgrid, cmap):
-    keys = sorted(ok[group].unique())
-    colors = plt.get_cmap(cmap)(np.linspace(0, 0.9, len(keys)))
-    for c, g in zip(colors, keys):
-        d = ok[ok[group] == g]
-        args = (g, xgrid) if group == "S" else (xgrid, g)
-        ax.plot(xgrid, fn(*args) * scale, color=c, lw=1.2, label=f"{group}={g}")
-        for val, mk in [(False, "o"), (True, "x")]:
+def plot_panels(ok, fn, col, ylabel, title, name, figdir, by="S", scale=1.0, fft_b=None):
+    """One small panel per S (x = B) or per B (x = S): measured points and the
+    equation, with the mean absolute error of that panel in its title."""
+    x = "B" if by == "S" else "S"
+    keys = sorted(ok[by].unique())
+    ncols = 4
+    nrows = int(np.ceil(len(keys) / ncols))
+    fig, axes = plt.subplots(nrows, ncols, figsize=(16, 3.3 * nrows), sharex=True, sharey=True)
+    axes = axes.ravel()
+    grid = np.geomspace(1, 256, 400) if x == "B" else np.linspace(32, 512, 400)
+    for ax, key in zip(axes, keys):
+        d = ok[ok[by] == key]
+        y = np.array(fn(key, grid) if by == "S" else fn(grid, key), dtype=float) * scale
+        if x == "B" and fft_b:
+            y[np.searchsorted(grid, fft_b)] = np.nan  # no fake vertical line at the switch
+            ax.axvspan(fft_b, 256, color="tab:red", alpha=0.07)
+        ax.plot(grid, y, "k-", lw=1.2)
+        for val, mk, c in [(False, "o", "tab:blue"), (True, "x", "tab:orange")]:
             dd = d[d["is_validation"] == val]
-            ax.scatter(dd[x], dd[col] * scale, color=c, marker=mk, s=24)
-    ax.grid(True, which="both", alpha=0.3)
-    ax.legend(fontsize=7, ncol=2)
-
-
-def plot_vs_batch(ok, fn, col, ylabel, title, name, figdir, scale=1.0, fft_b=None):
-    fig, ax = plt.subplots(figsize=(8, 6))
-    _curves(ax, ok, "B", "S", fn, col, scale, np.geomspace(1, 256, 300), "viridis")
-    if fft_b:
-        ax.axvline(fft_b, color="gray", ls="--", lw=1)
-        ax.text(fft_b * 1.05, ax.get_ylim()[0] * 1.5, "conv1 → FFT", color="gray", fontsize=8)
-    ax.set(xscale="log", yscale="log", xlabel="batch size B", ylabel=ylabel,
-           title=title + "\nlines = equation, o = fit points, x = validation points")
-    _save(fig, figdir, name)
-
-
-def plot_vs_size(ok, fn, col, ylabel, title, name, figdir, scale=1.0):
-    fig, ax = plt.subplots(figsize=(8, 6))
-    _curves(ax, ok, "S", "B", fn, col, scale, np.linspace(32, 512, 300), "plasma")
-    ax.set(xscale="log", yscale="log", xlabel="image size S, px", ylabel=ylabel,
-           title=title + "\nlines = equation, o = fit points, x = validation points")
+            ax.scatter(dd[x], dd[col] * scale, marker=mk, color=c, s=26, zorder=3)
+        pred = np.asarray(fn(d["S"].values, d["B"].values), dtype=float) * scale
+        mape = 100 * np.mean(np.abs(pred / (d[col].values * scale) - 1))
+        ax.set_title(f"{by} = {key}   error {mape:.0f}%", fontsize=10)
+        ax.set(xscale="log", yscale="log")
+        ax.grid(True, which="both", alpha=0.3)
+    for ax in axes[len(keys):]:
+        ax.axis("off")
+    handles = [matplotlib.lines.Line2D([], [], color="k", label="equation"),
+               matplotlib.lines.Line2D([], [], color="tab:blue", marker="o", ls="", label="measured, fit"),
+               matplotlib.lines.Line2D([], [], color="tab:orange", marker="x", ls="", label="measured, validation")]
+    if x == "B" and fft_b:
+        handles.append(matplotlib.patches.Patch(color="tab:red", alpha=0.15, label=f"B ≥ {fft_b}: conv1 runs FFT"))
+    fig.legend(handles=handles, loc="upper right", ncol=len(handles), fontsize=9)
+    fig.suptitle(title, x=0.01, ha="left", fontsize=13)
+    fig.supxlabel("batch size B" if x == "B" else "image size S, px")
+    fig.supylabel(ylabel)
     _save(fig, figdir, name)
 
 
@@ -309,6 +315,43 @@ def plot_conv1(ops, algo, ok, figdir):
     _save(fig, figdir, "conv1_algorithm.png")
 
 
+def load_probe(results):
+    paths = [os.path.join(results, f) for f in ("fft_threshold.csv", "fft_benchmark.csv")]
+    if not all(os.path.exists(p) for p in paths):
+        return None, None
+    return pd.read_csv(paths[0]), pd.read_csv(paths[1])
+
+
+def plot_fft_switch(thr, bench, figdir):
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(15, 5.5))
+    for S, c in zip(sorted(thr["S"].unique()), ["tab:blue", "tab:green"]):
+        d = thr[thr["S"] == S]
+        ax.plot(d["B"], d["conv1_us_per_image"], color=c, lw=1, alpha=0.6)
+        for algo, mk in [("GEMM", "o"), ("FFT", "^"), ("Winograd", "s"), ("other", "d")]:
+            dd = d[d["algo"] == algo]
+            if len(dd):
+                ax.scatter(dd["B"], dd["conv1_us_per_image"], color=c, marker=mk, s=22,
+                           label=f"S={S}, {algo}")
+    ax.set(yscale="log", xlabel="batch size B", ylabel="conv1 time per image, µs",
+           title="conv1 alone, B = 60…132: where cuDNN switches algorithm")
+    ax.legend(fontsize=8)
+    ax.grid(True, which="both", alpha=0.3)
+
+    lab = [f"S={r.S}\nB={r.B}" for r in bench.itertuples()]
+    xs = np.arange(len(bench))
+    ax2.bar(xs - 0.2, bench["latency_ms_default"], 0.4, label="cudnn.benchmark = False (default heuristic)")
+    ax2.bar(xs + 0.2, bench["latency_ms_autotune"], 0.4, label="cudnn.benchmark = True (autotuner)")
+    for i, r in enumerate(bench.itertuples()):
+        ax2.text(i - 0.2, r.latency_ms_default, r.conv1_algo_default, ha="center", va="bottom", fontsize=7, rotation=90)
+        ax2.text(i + 0.2, r.latency_ms_autotune, r.conv1_algo_autotune, ha="center", va="bottom", fontsize=7, rotation=90)
+    ax2.set_xticks(xs, lab, fontsize=8)
+    ax2.set(yscale="log", ylabel="whole-network latency, ms",
+            title="Same network with the cuDNN autotuner (labels: conv1 algorithm)")
+    ax2.legend(fontsize=8)
+    ax2.grid(True, axis="y", which="both", alpha=0.3)
+    _save(fig, figdir, "fft_switch.png")
+
+
 def plot_power(ok, env, figdir):
     fig, ax = plt.subplots(figsize=(8, 5))
     sc = ax.scatter(ok["latency_s"] * 1e3, ok["power_w"], c=ok["sm_clock_mhz"], cmap="coolwarm", s=18)
@@ -323,7 +366,7 @@ def plot_power(ok, env, figdir):
 
 
 # ---------------------------------------------------------------- summary
-def write_summary(path, theta, errors, m, ok, env, algo):
+def write_summary(path, theta, errors, m, ok, env, algo, thr=None, bench=None):
     lt, et = theta["latency"], theta["energy"]
     total = env["gpu_total_memory_bytes"]
     pred_all = eq.memory(m["S"].values, m["B"].values)
@@ -353,12 +396,31 @@ def write_summary(path, theta, errors, m, ok, env, algo):
         f"(measured {ok['memory_bytes'].max() / 2**30:.2f} GiB) of {total / 2**30:.1f} GiB",
         f"* predicted largest batch that fits at S=512: B = {max_b}", "",
         "## cuDNN switches conv1 to FFT", "",
-        f"FFT used for conv1 at {len(fft)} configurations, B ∈ {sorted(fft['B'].unique().tolist())}.", "",
+        f"FFT used for conv1 at {len(fft)} grid configurations, B ∈ {sorted(fft['B'].unique().tolist())}.", "",
+        *probe_lines(thr, bench), "",
         "## Clocks and power", "",
         f"SM clock {ok['sm_clock_mhz'].min()}–{ok['sm_clock_mhz'].max()} MHz, "
         f"power {ok['power_w'].min():.0f}–{ok['power_w'].max():.0f} W.",
     ]
     open(path, "w").write("\n".join(lines) + "\n")
+
+
+def probe_lines(thr, bench):
+    if thr is None:
+        return ["(run probe_fft.py for the exact threshold and the autotuner comparison)"]
+    out = []
+    for S, d in thr.groupby("S"):
+        first = d[d["algo"] == "FFT"]["B"].min()
+        before = d[d["B"] < first]["conv1_us_per_image"].median()
+        after = d[d["B"] >= first]["conv1_us_per_image"].median()
+        out.append(f"* S={S}: FFT from B = {first}; conv1 per image {before:.1f} → {after:.1f} µs "
+                   f"(×{after / before:.1f})")
+    out += ["", "| S | B | latency default, ms | conv1 algo | latency autotuner, ms | conv1 algo |",
+            "|---|---|---|---|---|---|"]
+    for r in bench.itertuples():
+        out.append(f"| {r.S} | {r.B} | {r.latency_ms_default:.1f} | {r.conv1_algo_default} | "
+                   f"{r.latency_ms_autotune:.1f} | {r.conv1_algo_autotune} |")
+    return out
 
 
 # ---------------------------------------------------------------- main
@@ -370,25 +432,36 @@ def main(results="results"):
     ops = per_op_times(k, ok)
     algo = conv1_algorithms(k)
     train = ok[~ok["is_validation"]]
-    theta_lat = fit_launch(train, fit_ceilings(ops, algo))
+    thr, bench = load_probe(results)
+    ceilings = fit_ceilings(ops, algo)
+    if thr is not None and (thr["algo"] == "FFT").any():
+        # exact switch point from the B = 60..132 sweep instead of the coarse grid
+        ceilings["fft_min_batch"] = int(thr[thr["algo"] == "FFT"].groupby("S")["B"].min().min())
+    theta_lat = fit_launch(train, ceilings)
     theta = {"latency": theta_lat, "energy": fit_energy(train, theta_lat)}
 
     pred = predict(ok, theta)
     errors = error_table(ok, pred)
     json.dump({**theta, "errors": errors.to_dict(orient="records")},
               open(os.path.join(results, "theta.json"), "w"), indent=2, default=float)
-    write_summary(os.path.join(results, "summary.md"), theta, errors, m, ok, env, algo)
+    write_summary(os.path.join(results, "summary.md"), theta, errors, m, ok, env, algo, thr, bench)
 
     lt, et = theta["latency"], theta["energy"]
-    plot_vs_batch(ok, lambda s, b: eq.latency(s, b, lt), "latency_s", "latency, ms",
-                  "Latency vs batch", "latency_vs_batch.png", figdir, 1e3, lt["fft_min_batch"])
-    plot_vs_size(ok, lambda s, b: eq.latency(s, b, lt), "latency_s", "latency, ms",
-                 "Latency vs image size", "latency_vs_size.png", figdir, 1e3)
-    plot_vs_batch(ok, eq.memory, "memory_bytes", "peak memory, MiB",
-                  "Peak memory vs batch", "memory_vs_batch.png", figdir, 2**-20)
-    plot_vs_batch(ok, lambda s, b: eq.energy(s, b, et), "energy_j", "energy, mJ",
-                  "Energy per forward pass vs batch", "energy_vs_batch.png", figdir, 1e3,
-                  lt["fft_min_batch"])
+    fb = lt["fft_min_batch"]
+    plot_panels(ok, lambda s, b: eq.latency(s, b, lt), "latency_s", "latency, ms",
+                "Latency vs batch, one panel per image size", "latency_vs_batch.png", figdir,
+                "S", 1e3, fb)
+    plot_panels(ok, lambda s, b: eq.latency(s, b, lt), "latency_s", "latency, ms",
+                "Latency vs image size, one panel per batch", "latency_vs_size.png", figdir,
+                "B", 1e3)
+    plot_panels(ok, eq.memory, "memory_bytes", "peak memory, MiB",
+                "Peak memory vs batch, one panel per image size", "memory_vs_batch.png", figdir,
+                "S", 2**-20, fb)
+    plot_panels(ok, lambda s, b: eq.energy(s, b, et), "energy_j", "energy, mJ",
+                "Energy per forward pass vs batch, one panel per image size", "energy_vs_batch.png",
+                figdir, "S", 1e3, fb)
+    if thr is not None:
+        plot_fft_switch(thr, bench, figdir)
     plot_parity(ok, pred, figdir)
     plot_error_map(ok, pred, figdir)
     plot_regimes(ok, theta, figdir)
