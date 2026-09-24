@@ -428,6 +428,9 @@ def main(results="results"):
     m, ok, k, env = load(results)
     figdir = os.path.join(results, "figures")
     os.makedirs(figdir, exist_ok=True)
+    for f in os.listdir(figdir):  # drop figures left over from older versions
+        if f.endswith(".png"):
+            os.remove(os.path.join(figdir, f))
 
     ops = per_op_times(k, ok)
     algo = conv1_algorithms(k)
