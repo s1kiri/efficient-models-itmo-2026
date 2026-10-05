@@ -8,3 +8,15 @@ venv/
 .vscode/
 *.pt
 *.pth
+
+# HW2 offline transfer data and resumable checkpoints
+hw2/data/
+hw2/results/checkpoints/
+hw2_transfer.tar.gz
+
+# macOS resource forks and uploaded transfer archives
+._*
+hw2/*.zip
+
+# Editable local presentation source
+hw2/*.key

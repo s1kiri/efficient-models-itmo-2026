@@ -1,0 +1,12 @@
+{
+  "torch": "2.9.1+cu128",
+  "numpy": "2.5.2",
+  "cuda": "12.8",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "precision": "FP32, TF32 disabled",
+  "batch_size": 1000,
+  "local_batchnorm": 1000,
+  "seeds": [
+    0
+  ]
+}

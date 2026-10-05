@@ -1,0 +1,11 @@
+{
+  "config": {
+    "steps": 80000,
+    "policy": "step",
+    "max_lr": 0.35,
+    "bn_momentum": 0.001
+  },
+  "batch_size": 1000,
+  "seed": 0,
+  "version": 1
+}
