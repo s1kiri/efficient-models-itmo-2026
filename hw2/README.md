@@ -43,4 +43,4 @@
 | results/*_seed0.csv | история трёх запусков |
 | [results/environment.json](results/environment.json) | окружение |
 
-[Презентация (PDF)](superconvergence_presentation.pdf) содержит краткое объяснение статьи и результаты воспроизведения.
+[Презентация (PDF)](superconvergence_presentation.pdf) — обзор статьи: метод, объяснение авторов, их эксперименты и ограничения. [Редактируемая версия с заметками докладчика](superconvergence_review.pptx). Результаты моего воспроизведения и их обсуждение находятся в [отчёте](report.md).
