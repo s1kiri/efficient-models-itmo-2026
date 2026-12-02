@@ -1,0 +1,63 @@
+{
+  "purpose": "Diagnostic export: preserve ReflectionPad2d instead of decomposing it to indexing.",
+  "original_manifest": {
+    "model": "AnimeGANv2 Paprika",
+    "backend": "ExecuTorch 1.5.1 / XNNPACK CPU",
+    "inputSize": 256,
+    "checkpointSHA256": "3eaba1b6d01e88ea32b16a6006b04eb3f60327c1dcc841de640d3196898da344",
+    "calibration": [
+      "astronaut",
+      "chelsea",
+      "rocket",
+      "camera"
+    ],
+    "evaluation": [
+      "coffee",
+      "motorcycle"
+    ],
+    "fp32": {
+      "bytes": 8677248,
+      "sha256": "c47a38496f76697710f133a745754776887bc0e0fcfc2fe104a20baa5ae61ffe",
+      "xnnpackConvolutions": 25,
+      "int8Convolutions": 0
+    },
+    "int8": {
+      "bytes": 2333708,
+      "sha256": "7e0817d9e5bc238b3d1da2b211652b59cb06a5b2de419d3e33120ac50bcc1a67",
+      "xnnpackConvolutions": 25,
+      "int8Convolutions": 25
+    },
+    "inputSHA256": {
+      "coffee": "7b7a296be1692fe23acd4674cc13ee35e1d83dc04794a7ac20a9789d0e659dea",
+      "motorcycle": "ad7faef48581bd7bce212ff778dcbb54f6be0376ee8074c3343c2c45cd69412e"
+    }
+  },
+  "variants": {
+    "fp32": {
+      "sha256": "9d80b6cf8dd8fdfd852eab2c75f92bf9efb2e4084d31c240d206eb3c0ed1d9fe",
+      "bytes": 8644608,
+      "xnnpack_convolutions": 25,
+      "int8_convolutions": 0,
+      "delegates": 43,
+      "remaining_ops": {
+        "<function alloc at 0x155c07240>": 92,
+        "aten.reflection_pad2d.out": 20,
+        "<built-in function getitem>": 67,
+        "aten.native_group_norm.out": 24
+      }
+    },
+    "int8": {
+      "sha256": "6ca97c073fcc20f145d3f10e59aa19d5b68629d28e9782778ec47a0aeedb7805",
+      "bytes": 2301196,
+      "xnnpack_convolutions": 25,
+      "int8_convolutions": 25,
+      "delegates": 43,
+      "remaining_ops": {
+        "<function alloc at 0x155c07240>": 92,
+        "aten.reflection_pad2d.out": 20,
+        "<built-in function getitem>": 69,
+        "aten.native_group_norm.out": 24
+      }
+    }
+  }
+}

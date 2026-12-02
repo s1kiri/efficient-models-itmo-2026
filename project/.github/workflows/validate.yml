@@ -1,0 +1,13 @@
+name: Validate retained experiment
+on: [push, pull_request]
+jobs:
+  retained-results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/analyze_results.py
+      - run: python scripts/stage_bundle.py
+      - run: python -m compileall -q model.py probe.py stage_experiment.py scripts

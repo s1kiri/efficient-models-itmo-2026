@@ -1,0 +1,21 @@
+name: Validate AnimeGAN project
+on:
+  push:
+    paths: ['project/**', '.github/workflows/validate-project.yml']
+  pull_request:
+    paths: ['project/**', '.github/workflows/validate-project.yml']
+jobs:
+  retained-results:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/analyze_results.py
+      - run: python scripts/analyze_xnnpack_profile.py
+      - run: python scripts/stage_bundle.py
+      - run: python -m compileall -q model.py probe.py stage_experiment.py scripts

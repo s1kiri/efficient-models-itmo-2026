@@ -1,0 +1,307 @@
+{
+  "model": "AnimeGANv2 Paprika",
+  "device": "Mac Apple M5 CPU",
+  "input_shape": [
+    1,
+    3,
+    256,
+    256
+  ],
+  "fp32_backend": "PyTorch CPU FP32",
+  "int8_backend": "PyTorch FX / QNNPACK INT8",
+  "weights_sha256": "3eaba1b6d01e88ea32b16a6006b04eb3f60327c1dcc841de640d3196898da344",
+  "quantized_state_sha256": "288e1c0af37489be4205a71076eb9ba48caa8818ab227feb2e708c48d18cf37e",
+  "quantized_state_file": "runs/mac-repeat-3/desktop_qnnpack_state.pt",
+  "calibration": [
+    "astronaut",
+    "chelsea",
+    "rocket",
+    "camera"
+  ],
+  "quantized_modules": {
+    "Conv2d": 25,
+    "LeakyReLU": 20
+  },
+  "threads": 4,
+  "torch": "2.12.0",
+  "preprocessing": "EXIF transpose, RGB, center square crop, bicubic resize to 256, float32 RGB [-1, 1]",
+  "created_at": "2026-11-22T09:31:53.815095+00:00",
+  "images": [
+    {
+      "name": "01-gta-rooftop-logo",
+      "title": "GTA VI — Jason и Lucia на крыше, логотип",
+      "url": "https://www.rockstargames.com/VI/_next/static/media/Jason_Lucia_Rooftop_With_Logos_square.0flo0g9hzc1~..jpg?akim=1&imdensity=1&imwidth=1280",
+      "source_page": "https://www.rockstargames.com/VI/media/artwork-wallpapers",
+      "credit": "Rockstar Games",
+      "original_file": "source/01-gta-rooftop-logo.jpg",
+      "original_size": [
+        1280,
+        1280
+      ],
+      "sha256": "cefc1c202976d79c4ef72e9bf9d7803016c4d1c8776f00ef397d2d93cc48e0e3",
+      "files": {
+        "inputs": "inputs/01-gta-rooftop-logo.png",
+        "fp32": "fp32/01-gta-rooftop-logo.png",
+        "int8": "int8/01-gta-rooftop-logo.png"
+      },
+      "quality": {
+        "mae_255": 5.025,
+        "psnr_db": 31.624
+      },
+      "input_sha256": "6c09992b40601fd4a46b9520f2200bfec127399c4c97c6e93339240fae38cf89"
+    },
+    {
+      "name": "02-gta-robbery-logo",
+      "title": "GTA VI — ограбление, логотип",
+      "url": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_Robbery_With_Logo_square.0-qe329xj-bk9.jpg?akim=1&imdensity=1&imwidth=1280",
+      "source_page": "https://www.rockstargames.com/VI/media/artwork-wallpapers",
+      "credit": "Rockstar Games",
+      "original_file": "source/02-gta-robbery-logo.jpg",
+      "original_size": [
+        1280,
+        1280
+      ],
+      "sha256": "e1bbc797ea0cc16a2f0c27ce34120a4bce991b54e9998f89d29069a3c9cb7b53",
+      "files": {
+        "inputs": "inputs/02-gta-robbery-logo.png",
+        "fp32": "fp32/02-gta-robbery-logo.png",
+        "int8": "int8/02-gta-robbery-logo.png"
+      },
+      "quality": {
+        "mae_255": 5.057,
+        "psnr_db": 31.854
+      },
+      "input_sha256": "f22180cab1403b11de4798299963b538beb44331b0e5b9477d60aed4cdfa3249"
+    },
+    {
+      "name": "03-gta-jason-lucia",
+      "title": "GTA VI — Jason и Lucia 14",
+      "url": "https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_14.10e7v.06pcm_t.jpg?akim=1&imdensity=1&imwidth=1280",
+      "source_page": "https://www.rockstargames.com/VI/media/screenshots",
+      "credit": "Rockstar Games",
+      "original_file": "source/03-gta-jason-lucia.jpg",
+      "original_size": [
+        1280,
+        720
+      ],
+      "sha256": "2c18f58472928168371e86be3c5fd196aa6041db806db98a4ed38af38c259e16",
+      "files": {
+        "inputs": "inputs/03-gta-jason-lucia.png",
+        "fp32": "fp32/03-gta-jason-lucia.png",
+        "int8": "int8/03-gta-jason-lucia.png"
+      },
+      "quality": {
+        "mae_255": 4.027,
+        "psnr_db": 33.195
+      },
+      "input_sha256": "a954f4242aa9e9757e7704f3ba4a12b3749ab05ebee555b788e50b39b6507388"
+    },
+    {
+      "name": "04-gta-vice-city",
+      "title": "GTA VI — Vice City 13",
+      "url": "https://www.rockstargames.com/VI/_next/static/media/Vice_City_13.0iq8ff474tsdx.jpg?akim=1&imdensity=1&imwidth=1280",
+      "source_page": "https://www.rockstargames.com/VI/media/screenshots",
+      "credit": "Rockstar Games",
+      "original_file": "source/04-gta-vice-city.jpg",
+      "original_size": [
+        1280,
+        720
+      ],
+      "sha256": "7cb856742c367f071270776e4504d260acf74c103e552aa877aef6af1c5ede5c",
+      "files": {
+        "inputs": "inputs/04-gta-vice-city.png",
+        "fp32": "fp32/04-gta-vice-city.png",
+        "int8": "int8/04-gta-vice-city.png"
+      },
+      "quality": {
+        "mae_255": 6.4,
+        "psnr_db": 29.69
+      },
+      "input_sha256": "b2027f231fbc97776cda364d15338e488348cdd1476a9e1326b03e51815e16ec"
+    },
+    {
+      "name": "05-gta-leonida-keys",
+      "title": "GTA VI — Leonida Keys 07",
+      "url": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_07.0z9tb69ssp4rq.jpg?akim=1&imdensity=1&imwidth=1280",
+      "source_page": "https://www.rockstargames.com/VI/media/screenshots",
+      "credit": "Rockstar Games",
+      "original_file": "source/05-gta-leonida-keys.jpg",
+      "original_size": [
+        1280,
+        720
+      ],
+      "sha256": "0c3a4360f16a004f9ef86a091c66df0420a6e87f61493c3ff1f2651fb13388bd",
+      "files": {
+        "inputs": "inputs/05-gta-leonida-keys.png",
+        "fp32": "fp32/05-gta-leonida-keys.png",
+        "int8": "int8/05-gta-leonida-keys.png"
+      },
+      "quality": {
+        "mae_255": 6.665,
+        "psnr_db": 28.908
+      },
+      "input_sha256": "e546682b2db23a6819a25067f7d8df21b1bcd4532149304d5499efdbe2a39c3a"
+    },
+    {
+      "name": "06-portrait",
+      "title": "Портрет",
+      "url": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=max&w=1280&q=90",
+      "source_page": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=max&w=1280&q=90",
+      "credit": "Unsplash",
+      "original_file": "source/06-portrait.jpg",
+      "original_size": [
+        1280,
+        1920
+      ],
+      "sha256": "3803667805730d37a02d5bbb7b86af94d88decff12f661d8b3da29331c95dde4",
+      "files": {
+        "inputs": "inputs/06-portrait.png",
+        "fp32": "fp32/06-portrait.png",
+        "int8": "int8/06-portrait.png"
+      },
+      "quality": {
+        "mae_255": 4.908,
+        "psnr_db": 31.456
+      },
+      "input_sha256": "daad2fbb25a825e8b10a3936b8ff2a3f1e661955653f8e39e0d769969b6b4340"
+    },
+    {
+      "name": "07-dog",
+      "title": "Собака",
+      "url": "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=max&w=1280&q=90",
+      "source_page": "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=max&w=1280&q=90",
+      "credit": "Unsplash",
+      "original_file": "source/07-dog.jpg",
+      "original_size": [
+        1280,
+        2052
+      ],
+      "sha256": "c6bdca6f2e9d6cf05eeb31714f7257c3eb48deae9df9fbafea4acb7b63428eba",
+      "files": {
+        "inputs": "inputs/07-dog.png",
+        "fp32": "fp32/07-dog.png",
+        "int8": "int8/07-dog.png"
+      },
+      "quality": {
+        "mae_255": 4.608,
+        "psnr_db": 32.185
+      },
+      "input_sha256": "3f567f453045411f1bfc595f4a53ad0e4c5f0e7527821d3c8582e56a76abad50"
+    },
+    {
+      "name": "08-mountains-lake",
+      "title": "Горы и озеро",
+      "url": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=max&w=1280&q=90",
+      "source_page": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=max&w=1280&q=90",
+      "credit": "Unsplash",
+      "original_file": "source/08-mountains-lake.jpg",
+      "original_size": [
+        1280,
+        853
+      ],
+      "sha256": "4b13b4b809bfa62eccc451caa0eb28088e26179e941d00f14e58b280cdd781ff",
+      "files": {
+        "inputs": "inputs/08-mountains-lake.png",
+        "fp32": "fp32/08-mountains-lake.png",
+        "int8": "int8/08-mountains-lake.png"
+      },
+      "quality": {
+        "mae_255": 4.379,
+        "psnr_db": 32.896
+      },
+      "input_sha256": "6037a54c9d6aa46e402003190e5d4e2af60b19e816d03043c56ba6527d7d29a2"
+    },
+    {
+      "name": "09-new-york",
+      "title": "Городской пейзаж",
+      "url": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=max&w=1280&q=90",
+      "source_page": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=max&w=1280&q=90",
+      "credit": "Unsplash",
+      "original_file": "source/09-new-york.jpg",
+      "original_size": [
+        1280,
+        1601
+      ],
+      "sha256": "1e38f4d57e1108c5fbc71b6907309021c8349ee9064724ae970e8a9dd976d767",
+      "files": {
+        "inputs": "inputs/09-new-york.png",
+        "fp32": "fp32/09-new-york.png",
+        "int8": "int8/09-new-york.png"
+      },
+      "quality": {
+        "mae_255": 3.635,
+        "psnr_db": 33.837
+      },
+      "input_sha256": "3c765e844dab76c2d3020dd0076fbde1ef7d2a5b3cdff6f9bd0ce419c73266cc"
+    },
+    {
+      "name": "10-sports-car",
+      "title": "Спортивный автомобиль",
+      "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=max&w=1280&q=90",
+      "source_page": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=max&w=1280&q=90",
+      "credit": "Unsplash",
+      "original_file": "source/10-sports-car.jpg",
+      "original_size": [
+        1280,
+        853
+      ],
+      "sha256": "aacc212d4ff3fe9a57f79cd004c08b1d16a85e94340ea834cd6bf6259b1d641a",
+      "files": {
+        "inputs": "inputs/10-sports-car.png",
+        "fp32": "fp32/10-sports-car.png",
+        "int8": "int8/10-sports-car.png"
+      },
+      "quality": {
+        "mae_255": 4.315,
+        "psnr_db": 32.924
+      },
+      "input_sha256": "7e7dddd82160ab05217f094081248bde9c163b6002eeb41ec7034f7576954e4e"
+    },
+    {
+      "name": "11-ramen",
+      "title": "Еда и мелкие текстуры",
+      "url": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=max&w=1280&q=90",
+      "source_page": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=max&w=1280&q=90",
+      "credit": "Unsplash",
+      "original_file": "source/11-ramen.jpg",
+      "original_size": [
+        1280,
+        1280
+      ],
+      "sha256": "23daec348b4664a5f36331661403d3759295cbebf090e89e85fe86e443a1d73b",
+      "files": {
+        "inputs": "inputs/11-ramen.png",
+        "fp32": "fp32/11-ramen.png",
+        "int8": "int8/11-ramen.png"
+      },
+      "quality": {
+        "mae_255": 6.157,
+        "psnr_db": 30.164
+      },
+      "input_sha256": "c97d7baf79a2c141e3ade9dd4556a3c49d0af8267518e4986478491b3570b43e"
+    },
+    {
+      "name": "12-football",
+      "title": "Футбол и трава",
+      "url": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=max&w=1280&q=90",
+      "source_page": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=max&w=1280&q=90",
+      "credit": "Unsplash",
+      "original_file": "source/12-football.jpg",
+      "original_size": [
+        1280,
+        748
+      ],
+      "sha256": "e6e6f496bbca2afebd2b34db59aa91d15cb6ea1f9a0c17b543f07abfeab38902",
+      "files": {
+        "inputs": "inputs/12-football.png",
+        "fp32": "fp32/12-football.png",
+        "int8": "int8/12-football.png"
+      },
+      "quality": {
+        "mae_255": 6.197,
+        "psnr_db": 30.034
+      },
+      "input_sha256": "effc02d5b3534e511a7c300a4cf9f486a930c09c35e6b4a0d11e2d5ad203da34"
+    }
+  ]
+}

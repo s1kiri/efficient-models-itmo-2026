@@ -1,0 +1,17 @@
+QOS_MODE high
+paired calls: 0/20
+paired calls: 20/20
+MAIN_QOS_BEFORE=33 priority=21
+RAISE_QOS_STATUS=0
+ACTUAL_THREADS=10
+RUN_QOS=25 priority=25
+FP32 p50=377.6487915 p95=533.539958; INT8 p50=318.07633350000003 p95=439.076
+/Users/kirill/My Folder/study/ITMO/1sem/ENN/animegan-ios/.deps/mac-xnnpack/thread-diagnostic/results/qos-high/report.json
+QOS_MODE default
+paired calls: 0/20
+paired calls: 20/20
+MAIN_QOS_BEFORE=33 priority=21
+ACTUAL_THREADS=10
+RUN_QOS=21 priority=21
+FP32 p50=392.0297915 p95=494.131458; INT8 p50=333.87760449999996 p95=376.811875
+/Users/kirill/My Folder/study/ITMO/1sem/ENN/animegan-ios/.deps/mac-xnnpack/thread-diagnostic/results/qos-default/report.json

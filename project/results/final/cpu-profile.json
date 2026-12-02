@@ -1,0 +1,303 @@
+{
+  "purpose": "diagnostic PyTorch CPU operator attribution on Mac; instrumented self CPU time, not iPhone operator timing",
+  "system": "macOS-26.6.2-arm64-arm-64bit",
+  "torch": "2.12.0",
+  "threads": 4,
+  "iterations": 10,
+  "checkpoint_sha256": "3eaba1b6d01e88ea32b16a6006b04eb3f60327c1dcc841de640d3196898da344",
+  "quantized_state_sha256": "288e1c0af37489be4205a71076eb9ba48caa8818ab227feb2e708c48d18cf37e",
+  "variants": {
+    "fp32": {
+      "total_self_cpu_us": 4431409.011999998,
+      "groups": {
+        "FP32 convolution": 3826767.9360000105,
+        "GroupNorm": 315129.17599999724,
+        "Padding": 100559.32799999967,
+        "Activation / residual": 106303.10199999872,
+        "Resize": 78350.10299999644,
+        "Other": 4299.366999995811
+      },
+      "shares_percent": {
+        "FP32 convolution": 86.35555701668126,
+        "GroupNorm": 7.111263599154259,
+        "Padding": 2.269240499527145,
+        "Activation / residual": 2.398855571944185,
+        "Resize": 1.7680629972956436,
+        "Other": 0.09702031539750393
+      },
+      "operators": [
+        {
+          "operator": "aten::_slow_conv2d_forward",
+          "self_cpu_us": 3771914.0800000103,
+          "calls": 210,
+          "category": "FP32 convolution"
+        },
+        {
+          "operator": "aten::native_group_norm",
+          "self_cpu_us": 313732.7069999963,
+          "calls": 240,
+          "category": "GroupNorm"
+        },
+        {
+          "operator": "aten::reflection_pad2d",
+          "self_cpu_us": 100004.12699999587,
+          "calls": 200,
+          "category": "Padding"
+        },
+        {
+          "operator": "aten::leaky_relu",
+          "self_cpu_us": 92467.86999999963,
+          "calls": 200,
+          "category": "Activation / residual"
+        },
+        {
+          "operator": "aten::upsample_bilinear2d",
+          "self_cpu_us": 78350.10299999644,
+          "calls": 20,
+          "category": "Resize"
+        },
+        {
+          "operator": "aten::_convolution",
+          "self_cpu_us": 52752.900000005415,
+          "calls": 250,
+          "category": "FP32 convolution"
+        },
+        {
+          "operator": "aten::add",
+          "self_cpu_us": 11022.85299999942,
+          "calls": 30,
+          "category": "Activation / residual"
+        },
+        {
+          "operator": "aten::tanh",
+          "self_cpu_us": 2812.378999999666,
+          "calls": 10,
+          "category": "Activation / residual"
+        },
+        {
+          "operator": "aten::empty",
+          "self_cpu_us": 2036.585000002909,
+          "calls": 1450,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::group_norm",
+          "self_cpu_us": 1396.4690000009305,
+          "calls": 240,
+          "category": "GroupNorm"
+        },
+        {
+          "operator": "aten::view",
+          "self_cpu_us": 1209.673000002175,
+          "calls": 300,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::resize_",
+          "self_cpu_us": 842.1669999924593,
+          "calls": 410,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::thnn_conv2d",
+          "self_cpu_us": 802.082999994419,
+          "calls": 210,
+          "category": "FP32 convolution"
+        },
+        {
+          "operator": "aten::convolution",
+          "self_cpu_us": 697.7059999992825,
+          "calls": 250,
+          "category": "FP32 convolution"
+        },
+        {
+          "operator": "aten::conv2d",
+          "self_cpu_us": 601.1670000007225,
+          "calls": 250,
+          "category": "FP32 convolution"
+        },
+        {
+          "operator": "aten::pad",
+          "self_cpu_us": 555.2010000038003,
+          "calls": 200,
+          "category": "Padding"
+        },
+        {
+          "operator": "aten::detach",
+          "self_cpu_us": 95.45499999864842,
+          "calls": 90,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::as_strided",
+          "self_cpu_us": 59.831999999587424,
+          "calls": 20,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::_nnpack_available",
+          "self_cpu_us": 55.65500000003158,
+          "calls": 210,
+          "category": "Other"
+        }
+      ]
+    },
+    "int8_qnnpack": {
+      "total_self_cpu_us": 4352542.337999997,
+      "groups": {
+        "INT8 convolution": 3411640.045999996,
+        "Activation / residual": 279381.3690000039,
+        "Quantize / dequantize": 268760.196999986,
+        "GroupNorm": 166176.6339999984,
+        "Resize": 125028.51000000077,
+        "Padding": 95028.67299999911,
+        "Other": 6526.909000012665
+      },
+      "shares_percent": {
+        "INT8 convolution": 78.3826963890638,
+        "Activation / residual": 6.418808762889146,
+        "Quantize / dequantize": 6.174786507039055,
+        "GroupNorm": 3.817921138852309,
+        "Resize": 2.8725397776935044,
+        "Padding": 2.1832911806589115,
+        "Other": 0.14995624380328934
+      },
+      "operators": [
+        {
+          "operator": "quantized::conv2d",
+          "self_cpu_us": 3411640.045999996,
+          "calls": 250,
+          "category": "INT8 convolution"
+        },
+        {
+          "operator": "quantized::leaky_relu",
+          "self_cpu_us": 272893.97100000456,
+          "calls": 200,
+          "category": "Activation / residual"
+        },
+        {
+          "operator": "aten::dequantize",
+          "self_cpu_us": 175390.60499999943,
+          "calls": 430,
+          "category": "Quantize / dequantize"
+        },
+        {
+          "operator": "aten::native_group_norm",
+          "self_cpu_us": 164949.22199999617,
+          "calls": 240,
+          "category": "GroupNorm"
+        },
+        {
+          "operator": "aten::upsample_bilinear2d",
+          "self_cpu_us": 125028.51000000077,
+          "calls": 20,
+          "category": "Resize"
+        },
+        {
+          "operator": "aten::reflection_pad2d",
+          "self_cpu_us": 94527.37399999666,
+          "calls": 200,
+          "category": "Padding"
+        },
+        {
+          "operator": "aten::quantize_per_tensor",
+          "self_cpu_us": 93369.59199998659,
+          "calls": 440,
+          "category": "Quantize / dequantize"
+        },
+        {
+          "operator": "quantized::add",
+          "self_cpu_us": 5895.061000000773,
+          "calls": 30,
+          "category": "Activation / residual"
+        },
+        {
+          "operator": "aten::empty",
+          "self_cpu_us": 2686.0170000029734,
+          "calls": 1830,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::group_norm",
+          "self_cpu_us": 1227.4120000022358,
+          "calls": 240,
+          "category": "GroupNorm"
+        },
+        {
+          "operator": "aten::item",
+          "self_cpu_us": 1033.9000000084452,
+          "calls": 1340,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::clone",
+          "self_cpu_us": 1011.5419999985875,
+          "calls": 10,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::_empty_affine_quantized",
+          "self_cpu_us": 615.9190000038834,
+          "calls": 240,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::tanh",
+          "self_cpu_us": 592.3369999985443,
+          "calls": 10,
+          "category": "Activation / residual"
+        },
+        {
+          "operator": "aten::pad",
+          "self_cpu_us": 501.29900000243777,
+          "calls": 200,
+          "category": "Padding"
+        },
+        {
+          "operator": "aten::resize_",
+          "self_cpu_us": 355.7549999967182,
+          "calls": 200,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::_local_scalar_dense",
+          "self_cpu_us": 325.62300000095513,
+          "calls": 1340,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::zero_",
+          "self_cpu_us": 217.6600000047747,
+          "calls": 240,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::q_scale",
+          "self_cpu_us": 121.21499999990147,
+          "calls": 790,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::q_zero_point",
+          "self_cpu_us": 112.45499999502704,
+          "calls": 1040,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::contiguous",
+          "self_cpu_us": 23.999000000037086,
+          "calls": 10,
+          "category": "Other"
+        },
+        {
+          "operator": "aten::qscheme",
+          "self_cpu_us": 22.824000001362265,
+          "calls": 120,
+          "category": "Other"
+        }
+      ]
+    }
+  },
+  "created_at": "2026-11-28",
+  "category_definition": "Sum of profiler self_cpu_time_total per operator; exclusive categories; instrumentation perturbs time"
+}

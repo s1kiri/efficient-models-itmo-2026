@@ -1,0 +1,94 @@
+{
+  "purpose": "Exploratory diagnostics only; not replacements for the primary matched benchmark",
+  "actual_mac_default_threadpool_size": 10,
+  "thread_sweep_order": [
+    10,
+    4,
+    2,
+    1
+  ],
+  "repeats_per_variant": 20,
+  "warmups_per_variant": 5,
+  "qos_comparison_order": [
+    "userInitiated",
+    "default"
+  ],
+  "qos_values": {
+    "main_before": 33,
+    "actor_userInitiated": 25,
+    "actor_default": 21
+  },
+  "limitations": [
+    "One process per condition; sequential conditions are confounded by time/background activity/clock behavior",
+    "Original iPhone thread count and QoS were not recorded",
+    "Threadpool in these diagnostics is initialized before loading models, unlike the primary CLI",
+    "Priority test changes task priority and caller QoS before pool creation; it does not isolate a particular core type",
+    "No trace of operator execution times or actual performance/efficiency-core residency"
+  ],
+  "conclusion": "Four threads slightly improved the short sweep; neither thread controls nor raised task QoS removed the iPhone latency advantage. Exact cause remains unestablished.",
+  "conditions": [
+    {
+      "condition": "qos-default",
+      "p50_ms": {
+        "fp32": 392.0297915,
+        "int8": 333.87760449999996
+      },
+      "report_sha256": "a9d45c1e59a2be277773f565850c306b056179b2615018e361c5229d3861a6ee"
+    },
+    {
+      "condition": "qos-high",
+      "p50_ms": {
+        "fp32": 377.6487915,
+        "int8": 318.07633350000003
+      },
+      "report_sha256": "5d089082942ee1432716b543bd1dbe0480b0714be25fb5863c9d1b47fb95d3f2"
+    },
+    {
+      "condition": "threads-0",
+      "p50_ms": {
+        "fp32": 354.2175,
+        "int8": 323.59000000000003
+      },
+      "report_sha256": "d2c90d16f93ffd3e4dff4a7b16955c63bceb470b4d602a4d136157d37cce55e3"
+    },
+    {
+      "condition": "threads-1",
+      "p50_ms": {
+        "fp32": 433.8758125,
+        "int8": 366.114417
+      },
+      "report_sha256": "e6cce69508e3148a307cd440aab5cae5ec160325dff7c457e6a4ac5c1693e998"
+    },
+    {
+      "condition": "threads-2",
+      "p50_ms": {
+        "fp32": 401.9035,
+        "int8": 337.2816875
+      },
+      "report_sha256": "1196ed72b59b84c03d891af6b5b06dab0d33e7ce948f334bc74808dfe839ee1a"
+    },
+    {
+      "condition": "threads-4",
+      "p50_ms": {
+        "fp32": 328.974625,
+        "int8": 296.286812
+      },
+      "report_sha256": "ac8b14098586d567be5ccc304ea7d95041d4acd4086364c990db8147a1ad9b28"
+    }
+  ],
+  "sources": {
+    "cpuinfo_utils.cpp": "2e50eda890ce85fc128c4625349f172452e5b26c77f3d0b2c301c74bf79f1ebb",
+    "run.py": "13cbb3d2f8261ec6016d55b8b46a63f018919b659ce6280668c6708da1a5ce6d",
+    "PriorityRunner.swift": "8f9970fc25eb96edd27e87b9acecbc3e0d36163e94020f4cb50d3732a56920e6",
+    "threadpool.h": "25c15b8a588b64f40495957654938e0246a52a8fb67106c1994614fd8f2abb56",
+    "cpuinfo_utils.h": "f4ed91b24278ea67a957dd61cc00c9ff5943b0e6c592a1c7bb6424de32aef08b",
+    "run_priority.py": "f590a9d2ad2470c778db76764312e1c5843baf6b8e07302217ecaf92d8cf9fd0",
+    "diagnostic.swift": "44b09e3b2ca0413b75b0ad7557ec1c7e23ddc5746ded9977ed8ae02840c1762f",
+    "count.cpp": "ad507485d369113d7e61464b30ef5d6bd92f135f46c32fb177044d492cd1836f",
+    "priority_bridge.cpp": "a1449b810c0efb675aeca6dc5fb4cdbb7a241cb7fb679928642fb144a1ad3763",
+    "priority.swift": "8b9667db6a7cff7bbeb74af4e11306bb014e9adb06ebc9374e85dd8c1b1f2d1b",
+    "pthreadpool.h": "70173f077b6a84069956ed023b14f3c0e87b9ccaa22ad28998b50ac71e84b9e3",
+    "bridge.cpp": "ce6f20a1be6e6d06132e42d77bd235198f86fb8b770f44cc74ac6a29f0db87fe",
+    "threadpool.cpp": "f7e79c0ce69427666f9a6a460cec2561a6d1f9d69fe0fd2bd95d62c934172a2b"
+  }
+}

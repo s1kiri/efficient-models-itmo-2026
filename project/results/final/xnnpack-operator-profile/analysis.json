@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "purpose": "Summarize native XNNPACK events and validate complete float output equivalence.",
+  "hardware": "Apple M5, Mac17,3, 10 cores (4 performance / 6 efficiency), 16 GB",
+  "runtime": "ExecuTorch 1.5.1 Apple binaries / XNNPACK CPU",
+  "original_manifest": {
+    "model": "AnimeGANv2 Paprika",
+    "backend": "ExecuTorch 1.5.1 / XNNPACK CPU",
+    "inputSize": 256,
+    "checkpointSHA256": "3eaba1b6d01e88ea32b16a6006b04eb3f60327c1dcc841de640d3196898da344",
+    "calibration": [
+      "astronaut",
+      "chelsea",
+      "rocket",
+      "camera"
+    ],
+    "evaluation": [
+      "coffee",
+      "motorcycle"
+    ],
+    "fp32": {
+      "bytes": 8677248,
+      "sha256": "c47a38496f76697710f133a745754776887bc0e0fcfc2fe104a20baa5ae61ffe",
+      "xnnpackConvolutions": 25,
+      "int8Convolutions": 0
+    },
+    "int8": {
+      "bytes": 2333708,
+      "sha256": "7e0817d9e5bc238b3d1da2b211652b59cb06a5b2de419d3e33120ac50bcc1a67",
+      "xnnpackConvolutions": 25,
+      "int8Convolutions": 25
+    },
+    "inputSHA256": {
+      "coffee": "7b7a296be1692fe23acd4674cc13ee35e1d83dc04794a7ac20a9789d0e659dea",
+      "motorcycle": "ad7faef48581bd7bce212ff778dcbb54f6be0376ee8074c3343c2c45cd69412e"
+    }
+  },
+  "protocol": {
+    "warmups_per_variant": 5,
+    "paired_calls_per_variant": 10,
+    "inputs": [
+      "coffee",
+      "motorcycle"
+    ],
+    "binding": "Native C++ Module, Release -O3, same original mobile PTE files",
+    "scope": "Forward including C++ output release, excluding input IO and output validation"
+  },
+  "conditions": {
+    "baseline-plain": {
+      "fp32": {
+        "n": 10,
+        "p50_ms": 345.852917,
+        "mean_ms": 344.6106709,
+        "p95_ms": 393.893292,
+        "operator_ms_per_forward": null,
+        "bit_exact_on_both_inputs": true,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc"
+          },
+          "motorcycle": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435"
+          }
+        }
+      },
+      "int8": {
+        "n": 10,
+        "p50_ms": 322.56568749999997,
+        "mean_ms": 320.1261668,
+        "p95_ms": 354.534084,
+        "operator_ms_per_forward": null,
+        "bit_exact_on_both_inputs": true,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "f6a95441a07da8a5dcc043fae776512324b8dcea27587f7e28f01ce22fe198c1"
+          },
+          "motorcycle": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "00a17e597d91d5a78ecefa3d57b3c97bc83d285690ca97f14cd39ea2546c8ebe"
+          }
+        }
+      }
+    },
+    "baseline-traced": {
+      "fp32": {
+        "n": 10,
+        "p50_ms": 345.9961875,
+        "mean_ms": 347.3856458,
+        "p95_ms": 386.018875,
+        "operator_ms_per_forward": {
+          "index": 149.2822378000001,
+          "group_norm": 120.21090020000001,
+          "reflection_pad": 0.0,
+          "xnnpack_delegate": 77.72950889999998,
+          "other_native": 0.021812299999999556
+        },
+        "bit_exact_on_both_inputs": true,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc"
+          },
+          "motorcycle": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435"
+          }
+        }
+      },
+      "int8": {
+        "n": 10,
+        "p50_ms": 328.2186455,
+        "mean_ms": 330.7297665,
+        "p95_ms": 375.262083,
+        "operator_ms_per_forward": {
+          "index": 153.7812484,
+          "group_norm": 123.06747469999999,
+          "reflection_pad": 0.0,
+          "xnnpack_delegate": 53.69740499999996,
+          "other_native": 0.02460129999999953
+        },
+        "bit_exact_on_both_inputs": true,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "f6a95441a07da8a5dcc043fae776512324b8dcea27587f7e28f01ce22fe198c1"
+          },
+          "motorcycle": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "00a17e597d91d5a78ecefa3d57b3c97bc83d285690ca97f14cd39ea2546c8ebe"
+          }
+        }
+      }
+    },
+    "ios-norm-traced": {
+      "fp32": {
+        "n": 10,
+        "p50_ms": 341.1397705,
+        "mean_ms": 350.9487041,
+        "p95_ms": 398.882541,
+        "operator_ms_per_forward": {
+          "index": 152.16627070000007,
+          "group_norm": 121.17919140000005,
+          "reflection_pad": 0.0,
+          "xnnpack_delegate": 77.44957910000002,
+          "other_native": 0.022837299999999446
+        },
+        "bit_exact_on_both_inputs": true,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc"
+          },
+          "motorcycle": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435"
+          }
+        }
+      },
+      "int8": {
+        "n": 10,
+        "p50_ms": 335.9441045,
+        "mean_ms": 337.5076376,
+        "p95_ms": 382.936792,
+        "operator_ms_per_forward": {
+          "index": 158.78973879999998,
+          "group_norm": 123.72871559999997,
+          "reflection_pad": 0.0,
+          "xnnpack_delegate": 54.809368800000016,
+          "other_native": 0.024875299999999594
+        },
+        "bit_exact_on_both_inputs": true,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "f6a95441a07da8a5dcc043fae776512324b8dcea27587f7e28f01ce22fe198c1"
+          },
+          "motorcycle": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "00a17e597d91d5a78ecefa3d57b3c97bc83d285690ca97f14cd39ea2546c8ebe"
+          }
+        }
+      }
+    },
+    "padding-plain": {
+      "fp32": {
+        "n": 10,
+        "p50_ms": 278.1598545,
+        "mean_ms": 283.2509626,
+        "p95_ms": 318.371084,
+        "operator_ms_per_forward": null,
+        "bit_exact_on_both_inputs": true,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc"
+          },
+          "motorcycle": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435"
+          }
+        }
+      },
+      "int8": {
+        "n": 10,
+        "p50_ms": 231.1115415,
+        "mean_ms": 244.0385207,
+        "p95_ms": 346.890875,
+        "operator_ms_per_forward": null,
+        "bit_exact_on_both_inputs": false,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": false,
+            "max_abs_raw_output": 0.26556699723005295,
+            "mean_abs_raw_output": 0.01596719675364966,
+            "sha256": "15d47ba2a80e289d555c250c8e8cb3c81f854ea5e133d75c00b4830cee687dee"
+          },
+          "motorcycle": {
+            "bit_exact": false,
+            "max_abs_raw_output": 0.2851712107658386,
+            "mean_abs_raw_output": 0.020263302877500184,
+            "sha256": "89a7749dc460ba876b76f228e3fe65327c8ceeb4395e0e023d60aaf1047fd5c3"
+          }
+        }
+      }
+    },
+    "padding-traced": {
+      "fp32": {
+        "n": 10,
+        "p50_ms": 271.01781300000005,
+        "mean_ms": 293.17956680000003,
+        "p95_ms": 433.6535,
+        "operator_ms_per_forward": {
+          "index": 0.0,
+          "group_norm": 142.0379916,
+          "reflection_pad": 56.03497469999998,
+          "xnnpack_delegate": 95.00707469999999,
+          "other_native": 0.0
+        },
+        "bit_exact_on_both_inputs": true,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc"
+          },
+          "motorcycle": {
+            "bit_exact": true,
+            "max_abs_raw_output": 0.0,
+            "mean_abs_raw_output": 0.0,
+            "sha256": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435"
+          }
+        }
+      },
+      "int8": {
+        "n": 10,
+        "p50_ms": 215.250125,
+        "mean_ms": 214.0193291,
+        "p95_ms": 227.560834,
+        "operator_ms_per_forward": {
+          "index": 0.0,
+          "group_norm": 123.08067929999991,
+          "reflection_pad": 41.84272410000003,
+          "xnnpack_delegate": 49.00377970000005,
+          "other_native": 0.0
+        },
+        "bit_exact_on_both_inputs": false,
+        "output_comparison_to_original": {
+          "coffee": {
+            "bit_exact": false,
+            "max_abs_raw_output": 0.26556699723005295,
+            "mean_abs_raw_output": 0.01596719675364966,
+            "sha256": "15d47ba2a80e289d555c250c8e8cb3c81f854ea5e133d75c00b4830cee687dee"
+          },
+          "motorcycle": {
+            "bit_exact": false,
+            "max_abs_raw_output": 0.2851712107658386,
+            "mean_abs_raw_output": 0.020263302877500184,
+            "sha256": "89a7749dc460ba876b76f228e3fe65327c8ceeb4395e0e023d60aaf1047fd5c3"
+          }
+        }
+      }
+    }
+  },
+  "findings": {
+    "main_mac_bottlenecks": [
+      "Reflection padding decomposed into 40 generic index calls",
+      "24 float GroupNorm calls"
+    ],
+    "fp32_padding_control_bit_exact": true,
+    "int8_padding_control_bit_exact": false,
+    "int8_control_is_clean_speed_comparison": false,
+    "cross_device_gap_cause_established": false
+  },
+  "limitations": [
+    "Short sequential diagnostic runs, not replacements for the primary 3x60 Swift benchmark",
+    "Operator times are wall intervals; nested events excluded from group sums",
+    "Only FP32 padding-control outputs match original byte for byte; INT8 outputs changed",
+    "Control uses explicit edge/transform/backend export stages in addition to preserving padding",
+    "ios-norm-traced runs the iOS GroupNorm CPU object on Mac with only its build-platform metadata retagged; this is not an iPhone measurement",
+    "No matching iPhone operator trace, no core residency or clock trace; exact cross-device cause remains unknown"
+  ],
+  "source_files": {
+    "results/final/xnnpack-operator-profile/README.md": "d78579aa12fc7a1e7f3ce5802a9a5682bc1d2f92b31068a9d71309a69e5c937a",
+    "results/final/xnnpack-operator-profile/baseline-plain/events.csv": "ed6dc8d63a81a77b2600528fd76b473f05cdc185f8feef3ff975d8b3842a7ad7",
+    "results/final/xnnpack-operator-profile/baseline-plain/fp32_coffee.f32": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc",
+    "results/final/xnnpack-operator-profile/baseline-plain/fp32_motorcycle.f32": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435",
+    "results/final/xnnpack-operator-profile/baseline-plain/int8_coffee.f32": "f6a95441a07da8a5dcc043fae776512324b8dcea27587f7e28f01ce22fe198c1",
+    "results/final/xnnpack-operator-profile/baseline-plain/int8_motorcycle.f32": "00a17e597d91d5a78ecefa3d57b3c97bc83d285690ca97f14cd39ea2546c8ebe",
+    "results/final/xnnpack-operator-profile/baseline-plain/timings.csv": "bced908aa1a4e4d5ca65631ee6635e1e49f73ba67f74135e91ad5ed9f464e8a4",
+    "results/final/xnnpack-operator-profile/baseline-traced/events.csv": "446ae3fc3a10676f241cca4da06fd20b0b9fe366accd0b68c50acf5dfe8a7d41",
+    "results/final/xnnpack-operator-profile/baseline-traced/fp32_coffee.f32": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc",
+    "results/final/xnnpack-operator-profile/baseline-traced/fp32_motorcycle.f32": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435",
+    "results/final/xnnpack-operator-profile/baseline-traced/int8_coffee.f32": "f6a95441a07da8a5dcc043fae776512324b8dcea27587f7e28f01ce22fe198c1",
+    "results/final/xnnpack-operator-profile/baseline-traced/int8_motorcycle.f32": "00a17e597d91d5a78ecefa3d57b3c97bc83d285690ca97f14cd39ea2546c8ebe",
+    "results/final/xnnpack-operator-profile/baseline-traced/timings.csv": "b4549f070ceb7029fdfbbeeb46df9b90256f8bc1add82bf0d2d57906e2e2057d",
+    "results/final/xnnpack-operator-profile/build-controls.log": "c5d530ecfa4381d135e45413a642e654f8cda87b2873a00780a59154ecdf6a32",
+    "results/final/xnnpack-operator-profile/controls.log": "e0b43e516a09d689fde61159601d442a7f5497adc1b9941d583ceb6477f018e8",
+    "results/final/xnnpack-operator-profile/export-padding-v3.log": "19d86839156e326567a04a114db59f084f53b14500d60a883dde1454fc42edfe",
+    "results/final/xnnpack-operator-profile/ios-norm-traced/events.csv": "2882a73ccc72aa6dceae1a46a65225381b293858a241a5f3dfbbb5cd532bde51",
+    "results/final/xnnpack-operator-profile/ios-norm-traced/fp32_coffee.f32": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc",
+    "results/final/xnnpack-operator-profile/ios-norm-traced/fp32_motorcycle.f32": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435",
+    "results/final/xnnpack-operator-profile/ios-norm-traced/int8_coffee.f32": "f6a95441a07da8a5dcc043fae776512324b8dcea27587f7e28f01ce22fe198c1",
+    "results/final/xnnpack-operator-profile/ios-norm-traced/int8_motorcycle.f32": "00a17e597d91d5a78ecefa3d57b3c97bc83d285690ca97f14cd39ea2546c8ebe",
+    "results/final/xnnpack-operator-profile/ios-norm-traced/timings.csv": "b20b75d1e5589c2f49bea0eb8b60b073929c0026ccd731baf89b4bd05819e3e4",
+    "results/final/xnnpack-operator-profile/padding-control-export.json": "217c02c728e9c831d6773408bc728d6d08f7472ef0e01cdfb42bc0dc9ec4c8f4",
+    "results/final/xnnpack-operator-profile/padding-control-fp32-graph.txt": "f02034f109c5afa4153ae56193358356df2c9ad3d677eaa651a5a6917b21cb2e",
+    "results/final/xnnpack-operator-profile/padding-control-int8-graph.txt": "1b298b6b637b9cb354bb2b43d315bf17e41bbe2117d8a1f4dcaef1a7382ddd9e",
+    "results/final/xnnpack-operator-profile/padding-plain/events.csv": "ed6dc8d63a81a77b2600528fd76b473f05cdc185f8feef3ff975d8b3842a7ad7",
+    "results/final/xnnpack-operator-profile/padding-plain/fp32_coffee.f32": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc",
+    "results/final/xnnpack-operator-profile/padding-plain/fp32_motorcycle.f32": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435",
+    "results/final/xnnpack-operator-profile/padding-plain/int8_coffee.f32": "15d47ba2a80e289d555c250c8e8cb3c81f854ea5e133d75c00b4830cee687dee",
+    "results/final/xnnpack-operator-profile/padding-plain/int8_motorcycle.f32": "89a7749dc460ba876b76f228e3fe65327c8ceeb4395e0e023d60aaf1047fd5c3",
+    "results/final/xnnpack-operator-profile/padding-plain/timings.csv": "d41f357a23ecf7a560af1adedd66f81a97ed2c4b581dab4421300cdbaee6adee",
+    "results/final/xnnpack-operator-profile/padding-traced/events.csv": "249f0eeafb0d531125710517aa9e1bb009fb8b6233ca6c4b7a6a787cabb14804",
+    "results/final/xnnpack-operator-profile/padding-traced/fp32_coffee.f32": "2f464e325c40bd0cfde86420cfbf30e1677dc57ce5d057a0a26fef2c47a81ddc",
+    "results/final/xnnpack-operator-profile/padding-traced/fp32_motorcycle.f32": "f2449836e5ee128efd9c6afdbf2a3681e72a478e40c5f85a737c120f60960435",
+    "results/final/xnnpack-operator-profile/padding-traced/int8_coffee.f32": "15d47ba2a80e289d555c250c8e8cb3c81f854ea5e133d75c00b4830cee687dee",
+    "results/final/xnnpack-operator-profile/padding-traced/int8_motorcycle.f32": "89a7749dc460ba876b76f228e3fe65327c8ceeb4395e0e023d60aaf1047fd5c3",
+    "results/final/xnnpack-operator-profile/padding-traced/timings.csv": "37352733350f1d9f817e7482adb898cf5dc8a752cc3572d3c11ad36534bdb2c6",
+    "results/final/xnnpack-operator-profile/source/build_profiles.py": "a2d357f294e03819819d0fdbe798227841ff4e4db2667c4978cd934ef50f27a4",
+    "results/final/xnnpack-operator-profile/source/run_controls.py": "16c5178bff5461f5f73ee965e832bcdcecaa04d3f6d6c17d078c243898aba906"
+  }
+}

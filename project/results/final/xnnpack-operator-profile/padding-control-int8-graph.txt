@@ -1,0 +1,250 @@
+graph():
+    %p_block_a_0_2_weight : [num_users=1] = placeholder[target=p_block_a_0_2_weight]
+    %p_block_a_0_2_bias : [num_users=1] = placeholder[target=p_block_a_0_2_bias]
+    %p_block_a_1_2_weight : [num_users=1] = placeholder[target=p_block_a_1_2_weight]
+    %p_block_a_1_2_bias : [num_users=1] = placeholder[target=p_block_a_1_2_bias]
+    %p_block_a_2_2_weight : [num_users=1] = placeholder[target=p_block_a_2_2_weight]
+    %p_block_a_2_2_bias : [num_users=1] = placeholder[target=p_block_a_2_2_bias]
+    %p_block_b_0_2_weight : [num_users=1] = placeholder[target=p_block_b_0_2_weight]
+    %p_block_b_0_2_bias : [num_users=1] = placeholder[target=p_block_b_0_2_bias]
+    %p_block_b_1_2_weight : [num_users=1] = placeholder[target=p_block_b_1_2_weight]
+    %p_block_b_1_2_bias : [num_users=1] = placeholder[target=p_block_b_1_2_bias]
+    %p_block_c_0_2_weight : [num_users=1] = placeholder[target=p_block_c_0_2_weight]
+    %p_block_c_0_2_bias : [num_users=1] = placeholder[target=p_block_c_0_2_bias]
+    %p_block_c_1_layers_0_2_weight : [num_users=1] = placeholder[target=p_block_c_1_layers_0_2_weight]
+    %p_block_c_1_layers_0_2_bias : [num_users=1] = placeholder[target=p_block_c_1_layers_0_2_bias]
+    %p_block_c_1_layers_1_2_weight : [num_users=1] = placeholder[target=p_block_c_1_layers_1_2_weight]
+    %p_block_c_1_layers_1_2_bias : [num_users=1] = placeholder[target=p_block_c_1_layers_1_2_bias]
+    %p_block_c_1_layers_3_weight : [num_users=1] = placeholder[target=p_block_c_1_layers_3_weight]
+    %p_block_c_1_layers_3_bias : [num_users=1] = placeholder[target=p_block_c_1_layers_3_bias]
+    %p_block_c_2_layers_0_2_weight : [num_users=1] = placeholder[target=p_block_c_2_layers_0_2_weight]
+    %p_block_c_2_layers_0_2_bias : [num_users=1] = placeholder[target=p_block_c_2_layers_0_2_bias]
+    %p_block_c_2_layers_1_2_weight : [num_users=1] = placeholder[target=p_block_c_2_layers_1_2_weight]
+    %p_block_c_2_layers_1_2_bias : [num_users=1] = placeholder[target=p_block_c_2_layers_1_2_bias]
+    %p_block_c_2_layers_3_weight : [num_users=1] = placeholder[target=p_block_c_2_layers_3_weight]
+    %p_block_c_2_layers_3_bias : [num_users=1] = placeholder[target=p_block_c_2_layers_3_bias]
+    %p_block_c_3_layers_0_2_weight : [num_users=1] = placeholder[target=p_block_c_3_layers_0_2_weight]
+    %p_block_c_3_layers_0_2_bias : [num_users=1] = placeholder[target=p_block_c_3_layers_0_2_bias]
+    %p_block_c_3_layers_1_2_weight : [num_users=1] = placeholder[target=p_block_c_3_layers_1_2_weight]
+    %p_block_c_3_layers_1_2_bias : [num_users=1] = placeholder[target=p_block_c_3_layers_1_2_bias]
+    %p_block_c_3_layers_3_weight : [num_users=1] = placeholder[target=p_block_c_3_layers_3_weight]
+    %p_block_c_3_layers_3_bias : [num_users=1] = placeholder[target=p_block_c_3_layers_3_bias]
+    %p_block_c_4_layers_0_2_weight : [num_users=1] = placeholder[target=p_block_c_4_layers_0_2_weight]
+    %p_block_c_4_layers_0_2_bias : [num_users=1] = placeholder[target=p_block_c_4_layers_0_2_bias]
+    %p_block_c_4_layers_1_2_weight : [num_users=1] = placeholder[target=p_block_c_4_layers_1_2_weight]
+    %p_block_c_4_layers_1_2_bias : [num_users=1] = placeholder[target=p_block_c_4_layers_1_2_bias]
+    %p_block_c_4_layers_3_weight : [num_users=1] = placeholder[target=p_block_c_4_layers_3_weight]
+    %p_block_c_4_layers_3_bias : [num_users=1] = placeholder[target=p_block_c_4_layers_3_bias]
+    %p_block_c_5_2_weight : [num_users=1] = placeholder[target=p_block_c_5_2_weight]
+    %p_block_c_5_2_bias : [num_users=1] = placeholder[target=p_block_c_5_2_bias]
+    %p_block_d_0_2_weight : [num_users=1] = placeholder[target=p_block_d_0_2_weight]
+    %p_block_d_0_2_bias : [num_users=1] = placeholder[target=p_block_d_0_2_bias]
+    %p_block_d_1_2_weight : [num_users=1] = placeholder[target=p_block_d_1_2_weight]
+    %p_block_d_1_2_bias : [num_users=1] = placeholder[target=p_block_d_1_2_bias]
+    %p_block_e_0_2_weight : [num_users=1] = placeholder[target=p_block_e_0_2_weight]
+    %p_block_e_0_2_bias : [num_users=1] = placeholder[target=p_block_e_0_2_bias]
+    %p_block_e_1_2_weight : [num_users=1] = placeholder[target=p_block_e_1_2_weight]
+    %p_block_e_1_2_bias : [num_users=1] = placeholder[target=p_block_e_1_2_bias]
+    %p_block_e_2_2_weight : [num_users=1] = placeholder[target=p_block_e_2_2_weight]
+    %p_block_e_2_2_bias : [num_users=1] = placeholder[target=p_block_e_2_2_bias]
+    %image : [num_users=1] = placeholder[target=image]
+    %aten_reflection_pad2d_default : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%image, [3, 3, 3, 3]), kwargs = {})
+    %lowered_module_0 : [num_users=1] = get_attr[target=lowered_module_0]
+    %executorch_call_delegate : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_0, %aten_reflection_pad2d_default), kwargs = {})
+    %getitem_68 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate, 0), kwargs = {})
+    %aten_native_group_norm_default : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_68, %p_block_a_0_2_weight, %p_block_a_0_2_bias, 1, 32, 65536, 1, 1e-05), kwargs = {})
+    %getitem : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default, 0), kwargs = {})
+    %lowered_module_1 : [num_users=1] = get_attr[target=lowered_module_1]
+    %executorch_call_delegate_1 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_1, %getitem), kwargs = {})
+    %getitem_67 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_1, 0), kwargs = {})
+    %aten_reflection_pad2d_default_1 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_67, [0, 1, 0, 1]), kwargs = {})
+    %lowered_module_2 : [num_users=1] = get_attr[target=lowered_module_2]
+    %executorch_call_delegate_2 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_2, %aten_reflection_pad2d_default_1), kwargs = {})
+    %getitem_66 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_2, 0), kwargs = {})
+    %aten_native_group_norm_default_1 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_66, %p_block_a_1_2_weight, %p_block_a_1_2_bias, 1, 64, 16384, 1, 1e-05), kwargs = {})
+    %getitem_1 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_1, 0), kwargs = {})
+    %lowered_module_3 : [num_users=1] = get_attr[target=lowered_module_3]
+    %executorch_call_delegate_3 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_3, %getitem_1), kwargs = {})
+    %getitem_65 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_3, 0), kwargs = {})
+    %aten_reflection_pad2d_default_2 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_65, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_4 : [num_users=1] = get_attr[target=lowered_module_4]
+    %executorch_call_delegate_4 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_4, %aten_reflection_pad2d_default_2), kwargs = {})
+    %getitem_64 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_4, 0), kwargs = {})
+    %aten_native_group_norm_default_2 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_64, %p_block_a_2_2_weight, %p_block_a_2_2_bias, 1, 64, 16384, 1, 1e-05), kwargs = {})
+    %getitem_2 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_2, 0), kwargs = {})
+    %lowered_module_5 : [num_users=1] = get_attr[target=lowered_module_5]
+    %executorch_call_delegate_5 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_5, %getitem_2), kwargs = {})
+    %getitem_63 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_5, 0), kwargs = {})
+    %aten_reflection_pad2d_default_3 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_63, [0, 1, 0, 1]), kwargs = {})
+    %lowered_module_6 : [num_users=1] = get_attr[target=lowered_module_6]
+    %executorch_call_delegate_6 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_6, %aten_reflection_pad2d_default_3), kwargs = {})
+    %getitem_62 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_6, 0), kwargs = {})
+    %aten_native_group_norm_default_3 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_62, %p_block_b_0_2_weight, %p_block_b_0_2_bias, 1, 128, 4096, 1, 1e-05), kwargs = {})
+    %getitem_3 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_3, 0), kwargs = {})
+    %lowered_module_7 : [num_users=1] = get_attr[target=lowered_module_7]
+    %executorch_call_delegate_7 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_7, %getitem_3), kwargs = {})
+    %getitem_61 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_7, 0), kwargs = {})
+    %aten_reflection_pad2d_default_4 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_61, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_8 : [num_users=1] = get_attr[target=lowered_module_8]
+    %executorch_call_delegate_8 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_8, %aten_reflection_pad2d_default_4), kwargs = {})
+    %getitem_60 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_8, 0), kwargs = {})
+    %aten_native_group_norm_default_4 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_60, %p_block_b_1_2_weight, %p_block_b_1_2_bias, 1, 128, 4096, 1, 1e-05), kwargs = {})
+    %getitem_4 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_4, 0), kwargs = {})
+    %lowered_module_9 : [num_users=1] = get_attr[target=lowered_module_9]
+    %executorch_call_delegate_9 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_9, %getitem_4), kwargs = {})
+    %getitem_59 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_9, 0), kwargs = {})
+    %aten_reflection_pad2d_default_5 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_59, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_10 : [num_users=1] = get_attr[target=lowered_module_10]
+    %executorch_call_delegate_10 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_10, %aten_reflection_pad2d_default_5), kwargs = {})
+    %getitem_58 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_10, 0), kwargs = {})
+    %aten_native_group_norm_default_5 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_58, %p_block_c_0_2_weight, %p_block_c_0_2_bias, 1, 128, 4096, 1, 1e-05), kwargs = {})
+    %getitem_5 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_5, 0), kwargs = {})
+    %lowered_module_11 : [num_users=1] = get_attr[target=lowered_module_11]
+    %executorch_call_delegate_11 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_11, %getitem_5), kwargs = {})
+    %getitem_57 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_11, 0), kwargs = {})
+    %aten_reflection_pad2d_default_6 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_57, [0, 0, 0, 0]), kwargs = {})
+    %lowered_module_12 : [num_users=1] = get_attr[target=lowered_module_12]
+    %executorch_call_delegate_12 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_12, %aten_reflection_pad2d_default_6), kwargs = {})
+    %getitem_56 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_12, 0), kwargs = {})
+    %aten_native_group_norm_default_6 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_56, %p_block_c_1_layers_0_2_weight, %p_block_c_1_layers_0_2_bias, 1, 256, 4096, 1, 1e-05), kwargs = {})
+    %getitem_6 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_6, 0), kwargs = {})
+    %lowered_module_13 : [num_users=1] = get_attr[target=lowered_module_13]
+    %executorch_call_delegate_13 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_13, %getitem_6), kwargs = {})
+    %getitem_55 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_13, 0), kwargs = {})
+    %aten_reflection_pad2d_default_7 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_55, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_14 : [num_users=1] = get_attr[target=lowered_module_14]
+    %executorch_call_delegate_14 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_14, %aten_reflection_pad2d_default_7), kwargs = {})
+    %getitem_54 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_14, 0), kwargs = {})
+    %aten_native_group_norm_default_7 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_54, %p_block_c_1_layers_1_2_weight, %p_block_c_1_layers_1_2_bias, 1, 256, 4096, 1, 1e-05), kwargs = {})
+    %getitem_7 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_7, 0), kwargs = {})
+    %lowered_module_15 : [num_users=1] = get_attr[target=lowered_module_15]
+    %executorch_call_delegate_15 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_15, %getitem_7), kwargs = {})
+    %getitem_53 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_15, 0), kwargs = {})
+    %aten_native_group_norm_default_8 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_53, %p_block_c_1_layers_3_weight, %p_block_c_1_layers_3_bias, 1, 256, 4096, 1, 1e-05), kwargs = {})
+    %getitem_8 : [num_users=2] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_8, 0), kwargs = {})
+    %aten_reflection_pad2d_default_8 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_8, [0, 0, 0, 0]), kwargs = {})
+    %lowered_module_16 : [num_users=1] = get_attr[target=lowered_module_16]
+    %executorch_call_delegate_16 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_16, %aten_reflection_pad2d_default_8), kwargs = {})
+    %getitem_52 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_16, 0), kwargs = {})
+    %aten_native_group_norm_default_9 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_52, %p_block_c_2_layers_0_2_weight, %p_block_c_2_layers_0_2_bias, 1, 512, 4096, 1, 1e-05), kwargs = {})
+    %getitem_9 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_9, 0), kwargs = {})
+    %lowered_module_17 : [num_users=1] = get_attr[target=lowered_module_17]
+    %executorch_call_delegate_17 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_17, %getitem_9), kwargs = {})
+    %getitem_51 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_17, 0), kwargs = {})
+    %aten_reflection_pad2d_default_9 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_51, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_18 : [num_users=1] = get_attr[target=lowered_module_18]
+    %executorch_call_delegate_18 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_18, %aten_reflection_pad2d_default_9), kwargs = {})
+    %getitem_50 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_18, 0), kwargs = {})
+    %aten_native_group_norm_default_10 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_50, %p_block_c_2_layers_1_2_weight, %p_block_c_2_layers_1_2_bias, 1, 512, 4096, 1, 1e-05), kwargs = {})
+    %getitem_10 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_10, 0), kwargs = {})
+    %lowered_module_19 : [num_users=1] = get_attr[target=lowered_module_19]
+    %executorch_call_delegate_19 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_19, %getitem_10), kwargs = {})
+    %getitem_49 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_19, 0), kwargs = {})
+    %aten_native_group_norm_default_11 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_49, %p_block_c_2_layers_3_weight, %p_block_c_2_layers_3_bias, 1, 256, 4096, 1, 1e-05), kwargs = {})
+    %getitem_11 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_11, 0), kwargs = {})
+    %lowered_module_20 : [num_users=1] = get_attr[target=lowered_module_20]
+    %executorch_call_delegate_20 : [num_users=2] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_20, %getitem_8, %getitem_11), kwargs = {})
+    %getitem_47 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_20, 0), kwargs = {})
+    %getitem_48 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_20, 1), kwargs = {})
+    %aten_reflection_pad2d_default_10 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_48, [0, 0, 0, 0]), kwargs = {})
+    %lowered_module_21 : [num_users=1] = get_attr[target=lowered_module_21]
+    %executorch_call_delegate_21 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_21, %aten_reflection_pad2d_default_10), kwargs = {})
+    %getitem_46 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_21, 0), kwargs = {})
+    %aten_native_group_norm_default_12 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_46, %p_block_c_3_layers_0_2_weight, %p_block_c_3_layers_0_2_bias, 1, 512, 4096, 1, 1e-05), kwargs = {})
+    %getitem_12 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_12, 0), kwargs = {})
+    %lowered_module_22 : [num_users=1] = get_attr[target=lowered_module_22]
+    %executorch_call_delegate_22 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_22, %getitem_12), kwargs = {})
+    %getitem_45 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_22, 0), kwargs = {})
+    %aten_reflection_pad2d_default_11 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_45, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_23 : [num_users=1] = get_attr[target=lowered_module_23]
+    %executorch_call_delegate_23 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_23, %aten_reflection_pad2d_default_11), kwargs = {})
+    %getitem_44 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_23, 0), kwargs = {})
+    %aten_native_group_norm_default_13 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_44, %p_block_c_3_layers_1_2_weight, %p_block_c_3_layers_1_2_bias, 1, 512, 4096, 1, 1e-05), kwargs = {})
+    %getitem_13 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_13, 0), kwargs = {})
+    %lowered_module_24 : [num_users=1] = get_attr[target=lowered_module_24]
+    %executorch_call_delegate_24 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_24, %getitem_13), kwargs = {})
+    %getitem_43 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_24, 0), kwargs = {})
+    %aten_native_group_norm_default_14 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_43, %p_block_c_3_layers_3_weight, %p_block_c_3_layers_3_bias, 1, 256, 4096, 1, 1e-05), kwargs = {})
+    %getitem_14 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_14, 0), kwargs = {})
+    %lowered_module_25 : [num_users=1] = get_attr[target=lowered_module_25]
+    %executorch_call_delegate_25 : [num_users=2] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_25, %getitem_47, %getitem_14), kwargs = {})
+    %getitem_41 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_25, 0), kwargs = {})
+    %getitem_42 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_25, 1), kwargs = {})
+    %aten_reflection_pad2d_default_12 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_42, [0, 0, 0, 0]), kwargs = {})
+    %lowered_module_26 : [num_users=1] = get_attr[target=lowered_module_26]
+    %executorch_call_delegate_26 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_26, %aten_reflection_pad2d_default_12), kwargs = {})
+    %getitem_40 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_26, 0), kwargs = {})
+    %aten_native_group_norm_default_15 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_40, %p_block_c_4_layers_0_2_weight, %p_block_c_4_layers_0_2_bias, 1, 512, 4096, 1, 1e-05), kwargs = {})
+    %getitem_15 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_15, 0), kwargs = {})
+    %lowered_module_27 : [num_users=1] = get_attr[target=lowered_module_27]
+    %executorch_call_delegate_27 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_27, %getitem_15), kwargs = {})
+    %getitem_39 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_27, 0), kwargs = {})
+    %aten_reflection_pad2d_default_13 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_39, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_28 : [num_users=1] = get_attr[target=lowered_module_28]
+    %executorch_call_delegate_28 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_28, %aten_reflection_pad2d_default_13), kwargs = {})
+    %getitem_38 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_28, 0), kwargs = {})
+    %aten_native_group_norm_default_16 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_38, %p_block_c_4_layers_1_2_weight, %p_block_c_4_layers_1_2_bias, 1, 512, 4096, 1, 1e-05), kwargs = {})
+    %getitem_16 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_16, 0), kwargs = {})
+    %lowered_module_29 : [num_users=1] = get_attr[target=lowered_module_29]
+    %executorch_call_delegate_29 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_29, %getitem_16), kwargs = {})
+    %getitem_37 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_29, 0), kwargs = {})
+    %aten_native_group_norm_default_17 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_37, %p_block_c_4_layers_3_weight, %p_block_c_4_layers_3_bias, 1, 256, 4096, 1, 1e-05), kwargs = {})
+    %getitem_17 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_17, 0), kwargs = {})
+    %lowered_module_30 : [num_users=1] = get_attr[target=lowered_module_30]
+    %executorch_call_delegate_30 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_30, %getitem_41, %getitem_17), kwargs = {})
+    %getitem_36 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_30, 0), kwargs = {})
+    %aten_reflection_pad2d_default_14 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_36, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_31 : [num_users=1] = get_attr[target=lowered_module_31]
+    %executorch_call_delegate_31 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_31, %aten_reflection_pad2d_default_14), kwargs = {})
+    %getitem_35 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_31, 0), kwargs = {})
+    %aten_native_group_norm_default_18 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_35, %p_block_c_5_2_weight, %p_block_c_5_2_bias, 1, 128, 4096, 1, 1e-05), kwargs = {})
+    %getitem_18 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_18, 0), kwargs = {})
+    %lowered_module_32 : [num_users=1] = get_attr[target=lowered_module_32]
+    %executorch_call_delegate_32 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_32, %getitem_18), kwargs = {})
+    %getitem_34 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_32, 0), kwargs = {})
+    %aten_reflection_pad2d_default_15 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_34, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_33 : [num_users=1] = get_attr[target=lowered_module_33]
+    %executorch_call_delegate_33 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_33, %aten_reflection_pad2d_default_15), kwargs = {})
+    %getitem_33 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_33, 0), kwargs = {})
+    %aten_native_group_norm_default_19 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_33, %p_block_d_0_2_weight, %p_block_d_0_2_bias, 1, 128, 16384, 1, 1e-05), kwargs = {})
+    %getitem_19 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_19, 0), kwargs = {})
+    %lowered_module_34 : [num_users=1] = get_attr[target=lowered_module_34]
+    %executorch_call_delegate_34 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_34, %getitem_19), kwargs = {})
+    %getitem_32 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_34, 0), kwargs = {})
+    %aten_reflection_pad2d_default_16 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_32, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_35 : [num_users=1] = get_attr[target=lowered_module_35]
+    %executorch_call_delegate_35 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_35, %aten_reflection_pad2d_default_16), kwargs = {})
+    %getitem_31 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_35, 0), kwargs = {})
+    %aten_native_group_norm_default_20 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_31, %p_block_d_1_2_weight, %p_block_d_1_2_bias, 1, 128, 16384, 1, 1e-05), kwargs = {})
+    %getitem_20 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_20, 0), kwargs = {})
+    %lowered_module_36 : [num_users=1] = get_attr[target=lowered_module_36]
+    %executorch_call_delegate_36 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_36, %getitem_20), kwargs = {})
+    %getitem_30 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_36, 0), kwargs = {})
+    %aten_reflection_pad2d_default_17 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_30, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_37 : [num_users=1] = get_attr[target=lowered_module_37]
+    %executorch_call_delegate_37 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_37, %aten_reflection_pad2d_default_17), kwargs = {})
+    %getitem_29 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_37, 0), kwargs = {})
+    %aten_native_group_norm_default_21 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_29, %p_block_e_0_2_weight, %p_block_e_0_2_bias, 1, 64, 65536, 1, 1e-05), kwargs = {})
+    %getitem_21 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_21, 0), kwargs = {})
+    %lowered_module_38 : [num_users=1] = get_attr[target=lowered_module_38]
+    %executorch_call_delegate_38 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_38, %getitem_21), kwargs = {})
+    %getitem_28 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_38, 0), kwargs = {})
+    %aten_reflection_pad2d_default_18 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_28, [1, 1, 1, 1]), kwargs = {})
+    %lowered_module_39 : [num_users=1] = get_attr[target=lowered_module_39]
+    %executorch_call_delegate_39 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_39, %aten_reflection_pad2d_default_18), kwargs = {})
+    %getitem_27 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_39, 0), kwargs = {})
+    %aten_native_group_norm_default_22 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_27, %p_block_e_1_2_weight, %p_block_e_1_2_bias, 1, 64, 65536, 1, 1e-05), kwargs = {})
+    %getitem_22 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_22, 0), kwargs = {})
+    %lowered_module_40 : [num_users=1] = get_attr[target=lowered_module_40]
+    %executorch_call_delegate_40 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_40, %getitem_22), kwargs = {})
+    %getitem_26 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_40, 0), kwargs = {})
+    %aten_reflection_pad2d_default_19 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.reflection_pad2d.default](args = (%getitem_26, [3, 3, 3, 3]), kwargs = {})
+    %lowered_module_41 : [num_users=1] = get_attr[target=lowered_module_41]
+    %executorch_call_delegate_41 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_41, %aten_reflection_pad2d_default_19), kwargs = {})
+    %getitem_25 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_41, 0), kwargs = {})
+    %aten_native_group_norm_default_23 : [num_users=1] = call_function[target=executorch.exir.dialects.edge._ops.aten.native_group_norm.default](args = (%getitem_25, %p_block_e_2_2_weight, %p_block_e_2_2_bias, 1, 32, 65536, 1, 1e-05), kwargs = {})
+    %getitem_23 : [num_users=1] = call_function[target=operator.getitem](args = (%aten_native_group_norm_default_23, 0), kwargs = {})
+    %lowered_module_42 : [num_users=1] = get_attr[target=lowered_module_42]
+    %executorch_call_delegate_42 : [num_users=1] = call_function[target=torch.ops.higher_order.executorch_call_delegate](args = (%lowered_module_42, %getitem_23), kwargs = {})
+    %getitem_24 : [num_users=1] = call_function[target=operator.getitem](args = (%executorch_call_delegate_42, 0), kwargs = {})
+    return (getitem_24,)

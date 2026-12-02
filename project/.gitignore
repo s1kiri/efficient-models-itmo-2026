@@ -1,0 +1,16 @@
+.deps/
+.venv/
+__pycache__/
+assets/
+runs/
+ios/AnimeGAN/Resources/
+ios/AnimeGAN/HayaoResources/
+ios/AnimeGANBenchmark/ExperimentResources/
+xcuserdata/
+.DS_Store
+output/
+*.xcuserstate
+*.xcsettings
+*.mobileprovision
+
+/docs/Archive.zip

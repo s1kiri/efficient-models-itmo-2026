@@ -1,0 +1,68 @@
+{
+  "authoritative_file": "../presentation.pptx",
+  "format": "team-native-pptx",
+  "slide_count": 15,
+  "original_local_file": "/Users/kirill/Downloads/presentation.pptx",
+  "slides": [
+    {
+      "number": 1,
+      "title": "Мобильный инференс квантованной GAN"
+    },
+    {
+      "number": 2,
+      "title": "Цель и задачи проекта"
+    },
+    {
+      "number": 3,
+      "title": "Архитектура AnimeGANv2 / Paprika"
+    },
+    {
+      "number": 4,
+      "title": "Метод оптимизации модели"
+    },
+    {
+      "number": 5,
+      "title": "Инференс на телефоне"
+    },
+    {
+      "number": 6,
+      "title": "Что получилось"
+    },
+    {
+      "number": 7,
+      "title": "Mac и iPhone: распределение задержки"
+    },
+    {
+      "number": 8,
+      "title": "INT8 и FP32 на iPhone 16 Pro Max"
+    },
+    {
+      "number": 9,
+      "title": "Почему выигрыш INT8 небольшой?"
+    },
+    {
+      "number": 10,
+      "title": "Тестирование "
+    },
+    {
+      "number": 11,
+      "title": "Динамика производительности при непрерывном инференсе"
+    },
+    {
+      "number": 12,
+      "title": "Демо прототип iOS-приложения"
+    },
+    {
+      "number": 13,
+      "title": "Итоговые результаты"
+    },
+    {
+      "number": 14,
+      "title": "Выводы"
+    },
+    {
+      "number": 15,
+      "title": "Что мы использовали"
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "schema_version": 2,
+  "date": "2026-11-30",
+  "study": "Paprika Mac QNNPACK visual review",
+  "backend": "PyTorch FX / QNNPACK CPU vs PyTorch CPU FP32",
+  "participants": 2,
+  "presentation": "12 pairs in local PDF; independently shuffled A/B labels; mappings disclosed after answers",
+  "votes": [
+    {
+      "pair_id": "01",
+      "image": "01-gta-rooftop-logo",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "A",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "375c995625d6271694b75812095623566277185b306db44fbefe06c00bc1012c",
+        "B": "0ec347bf140f2a925276680d71cbe82708e7bb971cc8024f92d07c3894cd4840"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "02",
+      "image": "02-gta-robbery-logo",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "8782b3a6eb3c9c5d3d62756f6790d791d2abcfcded79f6149de5543dc9f5399b",
+        "B": "9bb38a6eeba08360db0b44dd4620aaf89696a8bf047d182f0e0e99b8921a9b2d"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "03",
+      "image": "03-gta-jason-lucia",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "5b1bc826ff221cbe99227e81bf49f404a8b1e7d2cd859c44074be73b59cb809c",
+        "B": "2bcf4e26dd9c8f8b8749ea4aad4726540003e728191e17975ca2a374424ffc00"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "04",
+      "image": "04-gta-vice-city",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "tie",
+      "preferred_variant": "tie",
+      "comment": "одинаково говёно",
+      "image_sha256": {
+        "A": "eab02b08d76e32fcb5bd397c35550ce852055c9e49b5e32804ca39062b9665f8",
+        "B": "a9e0d1213195f7b4248756490be0f9397faa0af5b3cfb64cff6856f9fadd68bb"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "05",
+      "image": "05-gta-leonida-keys",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "7c6c215e3091f5f4ea7a761ae42883ede7f0bedbfb234fd1932172105fb02e67",
+        "B": "bb370219697800e4ee927615f99cab4f7eff88c22effded6479d3b372735173c"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "06",
+      "image": "06-portrait",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "A",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "95bfa5d2593d85e7244a7e4c5984e696bfa9d2d15b4f3e6547ebaa042891bf4b",
+        "B": "74be2a6e63577da93032fbadd55baa8b16296847c2e06215485585b25b27d332"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "07",
+      "image": "07-dog",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "66f4bf4793a2343bff672e25858f8be4dafe62db393ce48feb08d833678424e4",
+        "B": "95c645312454f91273e0c6278b5f04b1c35a7e12546cee62f57682e9d1ae3391"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "08",
+      "image": "08-mountains-lake",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "A",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "fb69f04f2664124284fb7bb7dde33caa6bc105b5fa8abc50af922409fffeb8b1",
+        "B": "24292226befb1ec2f2300120b05fa51d1f50e3f53e2e8ee182c76f76a5df825d"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "09",
+      "image": "09-new-york",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "8b3e63d480d99df274ae2f8e5ce6ab200ab9ac593c406ca25e05c0d3e441b46f",
+        "B": "e656988b3846cf355baf428714eb9ace7cfceaa41e6d869c9d5f6727a9ec8f3b"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "10",
+      "image": "10-sports-car",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "cbc2c259a7195717479a9c433a9ffe16afbea1e1f634d24bce865a66817e3c9a",
+        "B": "ea9f05323c02f43899ecad9a2a3a8330c2db5db1dbf3b4ad57a7004b3fc6444f"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "11",
+      "image": "11-ramen",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "A",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "1835abb66ae994511d1e3106733b69eb502381160a48ff13d2a38300e9313afb",
+        "B": "e29f3aa7aafebc8a18a559da5544bc008b198dfd56819681b69827541045b07a"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "12",
+      "image": "12-football",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "B",
+      "preferred_variant": "int8",
+      "comment": "",
+      "image_sha256": {
+        "A": "d824885ccf08fc6233158c6a862375086497c2c81e316241a4964fcfece34e01",
+        "B": "043008b7c975f840c3336ea461d74927b41a0e4e2c599c82dcba49c28b1c3a09"
+      },
+      "reviewer_id": "kirill"
+    },
+    {
+      "pair_id": "01",
+      "image": "01-gta-rooftop-logo",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "A",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "375c995625d6271694b75812095623566277185b306db44fbefe06c00bc1012c",
+        "B": "0ec347bf140f2a925276680d71cbe82708e7bb971cc8024f92d07c3894cd4840"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "02",
+      "image": "02-gta-robbery-logo",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "8782b3a6eb3c9c5d3d62756f6790d791d2abcfcded79f6149de5543dc9f5399b",
+        "B": "9bb38a6eeba08360db0b44dd4620aaf89696a8bf047d182f0e0e99b8921a9b2d"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "03",
+      "image": "03-gta-jason-lucia",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "5b1bc826ff221cbe99227e81bf49f404a8b1e7d2cd859c44074be73b59cb809c",
+        "B": "2bcf4e26dd9c8f8b8749ea4aad4726540003e728191e17975ca2a374424ffc00"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "04",
+      "image": "04-gta-vice-city",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "A",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "eab02b08d76e32fcb5bd397c35550ce852055c9e49b5e32804ca39062b9665f8",
+        "B": "a9e0d1213195f7b4248756490be0f9397faa0af5b3cfb64cff6856f9fadd68bb"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "05",
+      "image": "05-gta-leonida-keys",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "7c6c215e3091f5f4ea7a761ae42883ede7f0bedbfb234fd1932172105fb02e67",
+        "B": "bb370219697800e4ee927615f99cab4f7eff88c22effded6479d3b372735173c"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "06",
+      "image": "06-portrait",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "A",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "95bfa5d2593d85e7244a7e4c5984e696bfa9d2d15b4f3e6547ebaa042891bf4b",
+        "B": "74be2a6e63577da93032fbadd55baa8b16296847c2e06215485585b25b27d332"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "07",
+      "image": "07-dog",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "66f4bf4793a2343bff672e25858f8be4dafe62db393ce48feb08d833678424e4",
+        "B": "95c645312454f91273e0c6278b5f04b1c35a7e12546cee62f57682e9d1ae3391"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "08",
+      "image": "08-mountains-lake",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "A",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "fb69f04f2664124284fb7bb7dde33caa6bc105b5fa8abc50af922409fffeb8b1",
+        "B": "24292226befb1ec2f2300120b05fa51d1f50e3f53e2e8ee182c76f76a5df825d"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "09",
+      "image": "09-new-york",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "8b3e63d480d99df274ae2f8e5ce6ab200ab9ac593c406ca25e05c0d3e441b46f",
+        "B": "e656988b3846cf355baf428714eb9ace7cfceaa41e6d869c9d5f6727a9ec8f3b"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "10",
+      "image": "10-sports-car",
+      "mapping": {
+        "A": "int8",
+        "B": "fp32"
+      },
+      "choice": "B",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "cbc2c259a7195717479a9c433a9ffe16afbea1e1f634d24bce865a66817e3c9a",
+        "B": "ea9f05323c02f43899ecad9a2a3a8330c2db5db1dbf3b4ad57a7004b3fc6444f"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "11",
+      "image": "11-ramen",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "A",
+      "preferred_variant": "fp32",
+      "comment": "",
+      "image_sha256": {
+        "A": "1835abb66ae994511d1e3106733b69eb502381160a48ff13d2a38300e9313afb",
+        "B": "e29f3aa7aafebc8a18a559da5544bc008b198dfd56819681b69827541045b07a"
+      },
+      "reviewer_id": "reviewer02"
+    },
+    {
+      "pair_id": "12",
+      "image": "12-football",
+      "mapping": {
+        "A": "fp32",
+        "B": "int8"
+      },
+      "choice": "B",
+      "preferred_variant": "int8",
+      "comment": "",
+      "image_sha256": {
+        "A": "d824885ccf08fc6233158c6a862375086497c2c81e316241a4964fcfece34e01",
+        "B": "043008b7c975f840c3336ea461d74927b41a0e4e2c599c82dcba49c28b1c3a09"
+      },
+      "reviewer_id": "reviewer02"
+    }
+  ],
+  "counts": {
+    "fp32": 21,
+    "tie": 1,
+    "int8": 2
+  },
+  "limitations": [
+    "Two informal reviewers; one is a project author; second identity/expertise unspecified",
+    "Second answers relayed by Kirill; independent blinding not documented",
+    "Twelve shared selected scenes; 24 ratings are not 24 independent images",
+    "Separate Mac QNNPACK evaluation; no iPhone XNNPACK votes"
+  ],
+  "reviewers": [
+    {
+      "id": "kirill",
+      "role": "project author",
+      "collection": "direct answers in chat",
+      "prior_exposure": "Reviewer is a project author and had access to earlier labeled comparisons; this is not an independent expert panel.",
+      "raw_answers_verbatim": "1 a\n2 b\n3 b\n4 одинаково говёно\n5 b\n6 a\n7 b\n8 a\n9 b\n10 b\n11 a\n12 b",
+      "general_comment_verbatim": "артефакты очень хорошо видно если их распробовать\nтам где должен быть однотон он начинает шуметь и появляется какое то зерно и радужный шум такой легкий"
+    },
+    {
+      "id": "reviewer02",
+      "role": "not specified",
+      "collection": "answers reported by Kirill; same as first reviewer except pair 04 = A",
+      "raw_report_verbatim": "ну он тоже самое сказал, только в четвертом выбрал A",
+      "blinding": "A/B-labeled PDF; whether the revealed mapping was communicated is not recorded"
+    }
+  ],
+  "counts_by_reviewer": {
+    "kirill": {
+      "fp32": 10,
+      "tie": 1,
+      "int8": 1
+    },
+    "reviewer02": {
+      "fp32": 11,
+      "int8": 1
+    }
+  }
+}

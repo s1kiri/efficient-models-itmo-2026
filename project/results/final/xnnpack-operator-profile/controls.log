@@ -1,0 +1,60 @@
+baseline-traced
+paired 1/10
+paired 2/10
+paired 3/10
+paired 4/10
+paired 5/10
+paired 6/10
+paired 7/10
+paired 8/10
+paired 9/10
+paired 10/10
+recorded_native_events=2031
+padding-traced
+paired 1/10
+paired 2/10
+paired 3/10
+paired 4/10
+paired 5/10
+paired 6/10
+paired 7/10
+paired 8/10
+paired 9/10
+paired 10/10
+recorded_native_events=711
+ios-norm-traced
+paired 1/10
+paired 2/10
+paired 3/10
+paired 4/10
+paired 5/10
+paired 6/10
+paired 7/10
+paired 8/10
+paired 9/10
+paired 10/10
+recorded_native_events=2031
+padding-plain
+paired 1/10
+paired 2/10
+paired 3/10
+paired 4/10
+paired 5/10
+paired 6/10
+paired 7/10
+paired 8/10
+paired 9/10
+paired 10/10
+recorded_native_events=0
+baseline-plain
+paired 1/10
+paired 2/10
+paired 3/10
+paired 4/10
+paired 5/10
+paired 6/10
+paired 7/10
+paired 8/10
+paired 9/10
+paired 10/10
+recorded_native_events=0

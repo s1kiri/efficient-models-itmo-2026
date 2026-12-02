@@ -1,0 +1,32 @@
+{
+  "model": "AnimeGANv2 Paprika",
+  "backend": "ExecuTorch 1.5.1 / XNNPACK CPU",
+  "inputSize": 256,
+  "checkpointSHA256": "3eaba1b6d01e88ea32b16a6006b04eb3f60327c1dcc841de640d3196898da344",
+  "calibration": [
+    "astronaut",
+    "chelsea",
+    "rocket",
+    "camera"
+  ],
+  "evaluation": [
+    "coffee",
+    "motorcycle"
+  ],
+  "fp32": {
+    "bytes": 8677248,
+    "sha256": "c47a38496f76697710f133a745754776887bc0e0fcfc2fe104a20baa5ae61ffe",
+    "xnnpackConvolutions": 25,
+    "int8Convolutions": 0
+  },
+  "int8": {
+    "bytes": 2333708,
+    "sha256": "7e0817d9e5bc238b3d1da2b211652b59cb06a5b2de419d3e33120ac50bcc1a67",
+    "xnnpackConvolutions": 25,
+    "int8Convolutions": 25
+  },
+  "inputSHA256": {
+    "coffee": "7b7a296be1692fe23acd4674cc13ee35e1d83dc04794a7ac20a9789d0e659dea",
+    "motorcycle": "ad7faef48581bd7bce212ff778dcbb54f6be0376ee8074c3343c2c45cd69412e"
+  }
+}

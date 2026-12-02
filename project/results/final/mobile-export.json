@@ -1,0 +1,68 @@
+{
+  "system": "macOS-26.6.2-arm64-arm-64bit",
+  "torch": "2.12.0",
+  "threads": 4,
+  "size": 256,
+  "warmup": 1,
+  "repeats": 2,
+  "parameters": 2143552,
+  "weights_bytes": 8603556,
+  "checkpoint_sha256": "3eaba1b6d01e88ea32b16a6006b04eb3f60327c1dcc841de640d3196898da344",
+  "calibration": [
+    "astronaut",
+    "chelsea",
+    "rocket",
+    "camera"
+  ],
+  "evaluation": [
+    "coffee",
+    "motorcycle"
+  ],
+  "mps_available": false,
+  "variants": {
+    "pytorch_cpu_fp32": {
+      "p50_ms": 621.918,
+      "p95_ms": 647.208,
+      "quality": {
+        "coffee": {
+          "mae_255": 0.0,
+          "psnr_db": null
+        },
+        "motorcycle": {
+          "mae_255": 0.0,
+          "psnr_db": null
+        }
+      }
+    },
+    "xnnpack_fp32": {
+      "delegated_partitions": 43,
+      "xnnpack_convolutions": 25,
+      "xnnpack_int8_convolutions": 0,
+      "pte_bytes": 8677248,
+      "pte_sha256": "c47a38496f76697710f133a745754776887bc0e0fcfc2fe104a20baa5ae61ffe",
+      "remaining_ops": {
+        "<EdgeOpOverload: aten.arange.start_step>: schema = aten::arange.start_step(Scalar start, Scalar end, Scalar step=1, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor": 40,
+        "<EdgeOpOverload: aten.abs.default>: schema = aten::abs(Tensor self) -> Tensor": 80,
+        "<EdgeOpOverload: aten.sub.Tensor>: schema = aten::sub.Tensor(Tensor self, Tensor other, *, Scalar alpha=1) -> Tensor": 80,
+        "<EdgeOpOverload: aten.index.Tensor>: schema = aten::index.Tensor(Tensor self, Tensor?[] indices) -> Tensor": 40,
+        "<built-in function getitem>": 67,
+        "<EdgeOpOverload: aten.native_group_norm.default>: schema = aten::native_group_norm(Tensor input, Tensor? weight, Tensor? bias, SymInt N, SymInt C, SymInt HxW, int group, float eps) -> (Tensor, Tensor, Tensor)": 24
+      }
+    },
+    "xnnpack_int8": {
+      "delegated_partitions": 43,
+      "xnnpack_convolutions": 25,
+      "xnnpack_int8_convolutions": 25,
+      "pte_bytes": 2333708,
+      "pte_sha256": "7e0817d9e5bc238b3d1da2b211652b59cb06a5b2de419d3e33120ac50bcc1a67",
+      "remaining_ops": {
+        "<EdgeOpOverload: aten.arange.start_step>: schema = aten::arange.start_step(Scalar start, Scalar end, Scalar step=1, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor": 40,
+        "<EdgeOpOverload: aten.abs.default>: schema = aten::abs(Tensor self) -> Tensor": 80,
+        "<EdgeOpOverload: aten.sub.Tensor>: schema = aten::sub.Tensor(Tensor self, Tensor other, *, Scalar alpha=1) -> Tensor": 80,
+        "<EdgeOpOverload: aten.index.Tensor>: schema = aten::index.Tensor(Tensor self, Tensor?[] indices) -> Tensor": 40,
+        "<built-in function getitem>": 69,
+        "<EdgeOpOverload: aten.native_group_norm.default>: schema = aten::native_group_norm(Tensor input, Tensor? weight, Tensor? bias, SymInt N, SymInt C, SymInt HxW, int group, float eps) -> (Tensor, Tensor, Tensor)": 24
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+W1201 21:35:41.183000 95084 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1201 21:35:41.212000 95084 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+/opt/homebrew/anaconda3/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+WARNING:executorch.backends.xnnpack.partition.xnnpack_partitioner:
+DEPRECATION WARNING: You are using the deprecated 'to_edge() + to_backend()' workflow. Please consider migrating to 'to_edge_transform_and_lower()' for better error handling and optimization. 
+/opt/homebrew/anaconda3/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+/opt/homebrew/anaconda3/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+/opt/homebrew/anaconda3/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+/opt/homebrew/anaconda3/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+/opt/homebrew/anaconda3/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+/opt/homebrew/anaconda3/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+fp32 {'sha256': '9d80b6cf8dd8fdfd852eab2c75f92bf9efb2e4084d31c240d206eb3c0ed1d9fe', 'bytes': 8644608, 'xnnpack_convolutions': 25, 'int8_convolutions': 0, 'delegates': 43, 'remaining_ops': {'<function alloc at 0x155c07240>': 92, 'aten.reflection_pad2d.out': 20, '<built-in function getitem>': 67, 'aten.native_group_norm.out': 24}}
+/opt/homebrew/anaconda3/lib/python3.12/copyreg.py:99: FutureWarning: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  return cls.__new__(cls, *args)
+WARNING:executorch.backends.xnnpack.partition.xnnpack_partitioner:
+DEPRECATION WARNING: You are using the deprecated 'to_edge() + to_backend()' workflow. Please consider migrating to 'to_edge_transform_and_lower()' for better error handling and optimization. 
+int8 {'sha256': '6ca97c073fcc20f145d3f10e59aa19d5b68629d28e9782778ec47a0aeedb7805', 'bytes': 2301196, 'xnnpack_convolutions': 25, 'int8_convolutions': 25, 'delegates': 43, 'remaining_ops': {'<function alloc at 0x155c07240>': 92, 'aten.reflection_pad2d.out': 20, '<built-in function getitem>': 69, 'aten.native_group_norm.out': 24}}

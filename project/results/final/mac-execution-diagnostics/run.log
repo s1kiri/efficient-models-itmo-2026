@@ -1,0 +1,24 @@
+REQUESTED_THREADS 0
+paired calls: 0/20
+paired calls: 20/20
+ACTUAL_THREADS=10
+FP32 p50=354.2175 p95=475.872334; INT8 p50=323.59000000000003 p95=392.22775
+/Users/kirill/My Folder/study/ITMO/1sem/ENN/animegan-ios/.deps/mac-xnnpack/thread-diagnostic/results/threads-0/report.json
+REQUESTED_THREADS 4
+paired calls: 0/20
+paired calls: 20/20
+ACTUAL_THREADS=4
+FP32 p50=328.974625 p95=439.960375; INT8 p50=296.286812 p95=360.361625
+/Users/kirill/My Folder/study/ITMO/1sem/ENN/animegan-ios/.deps/mac-xnnpack/thread-diagnostic/results/threads-4/report.json
+REQUESTED_THREADS 2
+paired calls: 0/20
+paired calls: 20/20
+ACTUAL_THREADS=2
+FP32 p50=401.9035 p95=543.475208; INT8 p50=337.2816875 p95=411.040083
+/Users/kirill/My Folder/study/ITMO/1sem/ENN/animegan-ios/.deps/mac-xnnpack/thread-diagnostic/results/threads-2/report.json
+REQUESTED_THREADS 1
+paired calls: 0/20
+paired calls: 20/20
+ACTUAL_THREADS=1
+FP32 p50=433.8758125 p95=587.675458; INT8 p50=366.114417 p95=431.656916
+/Users/kirill/My Folder/study/ITMO/1sem/ENN/animegan-ios/.deps/mac-xnnpack/thread-diagnostic/results/threads-1/report.json
