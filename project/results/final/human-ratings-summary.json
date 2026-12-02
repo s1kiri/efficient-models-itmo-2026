@@ -1,0 +1,25 @@
+{
+  "protocol": "Mean rating per image and model variant, as reported in the team presentation",
+  "raters": 10,
+  "scale_min": 1,
+  "scale_max": 5,
+  "image_count": 12,
+  "variants": [
+    "FP32",
+    "INT8"
+  ],
+  "source_presentation": "docs/presentation.pptx",
+  "source_slide": 10,
+  "source_presentation_sha256": "f8e42bb3a3129d3e7b10a9f728999f1122a33a9027fe47a94765f43e168e4006",
+  "summary_figure": "docs/assets/human-ratings.png",
+  "summary_figure_sha256": "4cc590ca0321072de7d3155eb4b8be3e49fc63a773328146a7c4181518029dbf",
+  "individual_ratings_available": false,
+  "statistics_available": [
+    "Per-image means shown in the source figure"
+  ],
+  "limitations": [
+    "Individual rating rows and dispersion are not available in the submitted materials.",
+    "Do not reinterpret earlier two-person binary A/B votes as the ten-person rating study.",
+    "No separately identified device/backend-specific rating results."
+  ]
+}
